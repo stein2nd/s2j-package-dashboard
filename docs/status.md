@@ -156,7 +156,7 @@
 
 正本: [cicd.md](cicd.md)
 
-* [x] GitHub Actions `swift-test.yml` (`test-macos` / `test-ios` / `build-release`)
+* [x] GitHub Actions `swift-test.yml` (`test-ios` → `build-release`)
 * [x] GitHub Actions `docs-lint.yml`
 * [x] Codecov best-effort (`codecov-action@v6`、`handle_no_reports_found`)
 * [x] Node.js v24向けアクション (`upload-artifact@v6` 等)

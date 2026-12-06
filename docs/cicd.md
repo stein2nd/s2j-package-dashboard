@@ -78,7 +78,7 @@ GitHub アクションでは、Secret を必要なジョブに限定して、利
 
 | ファイル | 目的 | 主なジョブ |
 | --- | --- | --- |
-| `swift-test.yml` | Swift / iOS のビルド・テスト | `test-macos`、`test-ios`、`build-release` |
+| `swift-test.yml` | Swift / iOS のビルド・テスト | `test-ios`、`build-release` |
 | `docs-lint.yml` | 仕様ドキュメントの Lint | `lint-docs` |
 
 * トリガー: `main` / `develop` への push と PR (ドキュメント Lint は Markdown 等のパス変更時)
@@ -94,12 +94,6 @@ GitHub ホステッド runner では、Node.js v20向けアクションは非推
 
 アクションのバージョンは [サードパーティ製アクションのセキュリティ](#サードパーティ製アクションのセキュリティ) の方針に従い、メジャー・タグまたは SHA で固定します。
 
-#### macOS (`test-macos`) `{@cicd:s-macos-test-macos}`
-
-* `swift test --enable-code-coverage` でユニットテストとカバレッジを取得します
-* Codecov へは `files` でカバレッジ XML のパスを指定します (v5以降、`file` は非推奨)
-* 公開リポジトリで Token 不要のアップロードが有効な場合を除き、`CODECOV_TOKEN` は Secret で渡します
-
 #### iOS シミュレーター・テスト (`test-ios`) `{@cicd:s-ios-test-ios}`
 
 1. 正本は `project.yml` です。CI では XcodeGen で `.xcodeproj` を再生成しますが、リポジトリには `s2j-package-dashboard.xcodeproj` (`project.pbxproj` / `xcshareddata/` / `project.xcworkspace/`) と `.swiftfpm/` もコミットし、clone 直後の Xcode オープンや pin 差分確認をしやすくします (`xcuserdata/` は引き続き除外)
@@ -107,15 +101,15 @@ GitHub ホステッド runner では、Node.js v20向けアクションは非推
 3. シミュレーターを起動し、`xcodebuild build-for-testing` を実行します
 4. 続けて `xcodebuild test-without-building` (失敗時は `xcodebuild test` にフォールバック) でテストします
 5. `project.yml` で `--app-icon AppIcon` を指定する場合、`Assets.xcassets` に `AppIcon` を含めます
-6. ユニットテスト・ホストの `TEST_HOST` は、実際に生成される `.app` 名 (例: `S2JPackageDashboard.app`) に合わせます
+6. ユニットテスト・ホストの `TEST_HOST` は、実際に生成される `.app` 名 (`PackageDashboard.app`) に合わせます
 7. 失敗時の診断ログは `actions/upload-artifact@v6` で保存します
 
 iOS の Codecov アップロードは、現状 xcresult からカバレッジ XML を生成していないため **best-effort** とします。レポートがない場合は `handle_no_reports_found` により CI を失敗させません。
 
 #### リリース・ビルド (`build-release`) `{@cicd:s-build-release}`
 
-* `test-macos` と `test-ios` の成功後に実行します
-* `swift build -c release` の成果物 (`.build/release/`) を GitHub アクション成果物として保存します
+* `test-ios` の成功後に実行します
+* XcodeGen → `xcodebuild build` (Release / iOS Simulator、`CODE_SIGNING_ALLOWED=NO`) で `PackageDashboard.app` を生成し、GitHub Actions 成果物として保存します
 
 ## ワークフローの命名 `{@cicd:s-h018}`
 

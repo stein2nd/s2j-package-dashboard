@@ -8,7 +8,7 @@ This product includes open source software components listed below. The full lic
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| S2J Package Dashboard | 0.0.8 | GPL-3.0-or-later |  |
+| S2J Package Dashboard | 0.0.9 | GPL-3.0-or-later |  |
 | s2j-about-window | 3.0.15 | GPL-3.0-or-later |  |
 | s2j-source-list | 2.0.27 | GPL-3.0-or-later |  |
 | swift-concurrency-extras | 1.3.1 |  |  |

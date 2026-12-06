@@ -42,7 +42,7 @@ ONOT 形式の Markdown が `PackageDashboardApp/Resources/ACKNOWLEDGEMENTS.md` 
 
 ### リリース commit に含めるパス
 
-`xcodebuild` は `project.pbxproj` / 共有 `.xcscheme` を書き換えるため、ビルド後は [`refresh-committed-xcodeproj.sh`](./refresh-committed-xcodeproj.sh) で **project.yml** から再生成します（`install-applications.sh --build*` と `release-milestones.sh` の該当マイルストーンから自動実行）。
+`xcodebuild` は `project.pbxproj` / 共有 `.xcscheme` を書き換えるため、ビルド後は [`refresh-committed-xcodeproj.sh`](./refresh-committed-xcodeproj.sh) で **project.yml** から再生成します (`install-applications.sh --build*` と `release-milestones.sh` の該当マイルストーンから自動実行)。
 
 [`check-release-working-tree.sh`](./check-release-working-tree.sh) が、`s2j-package-dashboard.xcodeproj` / `.swiftfpm` / `ACKNOWLEDGEMENTS.md` などの未コミット差分を表示します。`npm run release:before-tag-push` は `--require-clean` で差分があると停止します。
 

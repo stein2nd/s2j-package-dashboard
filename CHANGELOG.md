@@ -2,6 +2,18 @@
 
 ## unreleased
 
+## 0.0.9 - 2026-12-06
+
+### Added
+
+* リリース用 `scripts/refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh` と `npm run release:{refresh-xcodeproj,check-commit-paths}` (ビルド後の xcodeproj 正規化と commit 候補の案内)
+
+### Changed
+
+* GitHub Actions `swift-test.yml`: `test-macos` を削除し、`test-ios` 成功後に `build-release` (Release / iOS Simulator の `PackageDashboard.app` 成果物) を実行
+* `install-applications.sh` / `release-milestones.sh`: ビルド後に xcodeproj を XcodeGen で戻し、`before-tag-push` で追跡パスに未コミット差分があれば停止
+* [`docs/cicd.md`](./docs/cicd.md) / [`docs/status.md`](./docs/status.md) を上記 CI 構成に追随
+
 ## 0.0.8 - 2026-12-06
 
 ### Changed
