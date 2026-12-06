@@ -2,6 +2,13 @@
 
 ## unreleased
 
+## 0.0.10 - 2026-12-06
+
+### Changed
+
+* GitHub Actions `docs-lint.yml`: `ubuntu-24.04` と `actions/setup-node@v5` (Node.js v24) に更新し、Node v20非推奨の Annotation を解消 (S2J Cozy Brew / CLI Manager と同型)
+* [`docs/cicd.md`](./docs/cicd.md) のドキュメント Lint ランナー記述を追随
+
 ## 0.0.9 - 2026-12-06
 
 ### Added

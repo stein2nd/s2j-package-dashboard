@@ -82,7 +82,7 @@ GitHub アクションでは、Secret を必要なジョブに限定して、利
 | `docs-lint.yml` | 仕様ドキュメントの Lint | `lint-docs` |
 
 * トリガー: `main` / `develop` への push と PR (ドキュメント Lint は Markdown 等のパス変更時)
-* ランナー: Swift / iOS は `macos-26`、ドキュメント Lint は `ubuntu-latest`
+* ランナー: Swift / iOS は `macos-26`、ドキュメント Lint は `ubuntu-24.04`
 * Xcode: Swift v6.3+ (`swift-tools-version: 6.3`) のため、CI では Xcode v26.5を優先し、利用可能な v26.x アプリケーションを `xcode-select` で選択します
 
 #### JavaScript ランタイム (サードパーティ製アクション) `{@cicd:s-javascript}`
@@ -90,7 +90,7 @@ GitHub アクションでは、Secret を必要なジョブに限定して、利
 GitHub ホステッド runner では、Node.js v20向けアクションは非推奨です。JavaScript ベースのアクションは、**Node.js v24ランタイム** のメジャー・タグを用います。
 
 * 例: `actions/checkout@v5`、`actions/upload-artifact@v6`、`codecov/codecov-action@v6`
-* ドキュメント Lint: `actions/setup-node` で Node.js v24
+* ドキュメント Lint: `actions/setup-node@v5` で Node.js v24
 
 アクションのバージョンは [サードパーティ製アクションのセキュリティ](#サードパーティ製アクションのセキュリティ) の方針に従い、メジャー・タグまたは SHA で固定します。
 
