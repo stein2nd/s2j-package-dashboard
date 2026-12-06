@@ -102,7 +102,7 @@ GitHub ホステッド runner では、Node.js v20向けアクションは非推
 
 #### iOS シミュレーター・テスト (`test-ios`) `{@cicd:s-ios-test-ios}`
 
-1. 正本は `project.yml` です。CI では XcodeGen で `.xcodeproj` を再生成しますが、リポジトリには `s2j-package-dashboard.xcodeproj`（`project.pbxproj` / `xcshareddata/` / `project.xcworkspace/`）と `.swiftfpm/` もコミットし、clone 直後の Xcode オープンや pin 差分確認をしやすくします (`xcuserdata/` は引き続き除外)
+1. 正本は `project.yml` です。CI では XcodeGen で `.xcodeproj` を再生成しますが、リポジトリには `s2j-package-dashboard.xcodeproj` (`project.pbxproj` / `xcshareddata/` / `project.xcworkspace/`) と `.swiftfpm/` もコミットし、clone 直後の Xcode オープンや pin 差分確認をしやすくします (`xcuserdata/` は引き続き除外)
 2. 利用可能な iOS シミュレーター・ランタイムを、26.1→26.0→18.5→任意の順で選択します
 3. シミュレーターを起動し、`xcodebuild build-for-testing` を実行します
 4. 続けて `xcodebuild test-without-building` (失敗時は `xcodebuild test` にフォールバック) でテストします

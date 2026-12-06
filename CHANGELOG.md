@@ -2,6 +2,13 @@
 
 ## unreleased
 
+## 0.0.8 - 2026-12-06
+
+### Changed
+
+* `s2j-package-dashboard.xcodeproj` (`project.pbxproj` / `xcshareddata/` / `project.xcworkspace/`) と `.swiftfpm/` をリポジトリに追加 (正本は `project.yml`、`xcuserdata/` は除外)。[`docs/cicd.md`](./docs/cicd.md) を同期
+* `PackageDashboardApp/Resources/ACKNOWLEDGEMENTS.md` のホスト製品行バージョンを **0.0.8** に同期 (リリースビルド後の `ack:generate`)
+
 ## 0.0.7 - 2026-12-06
 
 ### Added
