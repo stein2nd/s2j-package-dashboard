@@ -94,14 +94,16 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		616D29363B964591BC3CB640 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolder = Frameworks;
+			dstSubfolderSpec = 10;
 			files = (
 				3C8A81B910310DCF33D6F91F /* PackageDashboardCore.framework in Embed Frameworks */,
 				572FE517560081493A1DF35B /* PackageDashboardService.framework in Embed Frameworks */,
 				0E9D731F914B689F842DA39F /* PackageDashboardUIComponents.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -133,7 +135,7 @@
 		C12C3615770B4B2754E07E61 /* LocalDataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDataStore.swift; sourceTree = "<group>"; };
 		C25675DE235999C62FD74280 /* PackageDashboardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageDashboardApp.swift; sourceTree = "<group>"; };
 		CA3F786FCD3AEC4BBE2371CB /* PackageName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageName.swift; sourceTree = "<group>"; };
-		CEE31D51AD59D3E21B940BAA /* PackageDashboardApp.app */ = {isa = PBXFileReference; includeInIndex = 0; name = PackageDashboardApp.app; path = PackageDashboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEE31D51AD59D3E21B940BAA /* PackageDashboardApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PackageDashboardApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E09DBDC5B9AF81D3BB5C5645 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E66D1440FA9C24C1F5DF6B60 /* PackageDashboardAbout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageDashboardAbout.swift; sourceTree = "<group>"; };
 		E71EF2DA72C8E8D709DE996A /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
@@ -145,24 +147,30 @@
 /* Begin PBXFrameworksBuildPhase section */
 		47D5E9B81E8BC456770B6B8F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				B3859CF89C0682D563AF63E3 /* PackageDashboardCore.framework in Frameworks */,
 				9DF671B9059A5E05A608B503 /* PackageDashboardService.framework in Frameworks */,
 				5DFD10412B9908F6E695BEE6 /* PackageDashboardUIComponents.framework in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		6408CDC267BEA0D1AEE2D0F0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				150535ADCA1AD90FC72F6DB3 /* PackageDashboardService.framework in Frameworks */,
 				E1A53A91CCE1A40E3169408B /* S2JAboutWindow in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B76148362290ABD07CFA6DFF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				AA24A881FC06F8346B9FEE9F /* PackageDashboardCore.framework in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -367,6 +375,8 @@
 				78049A507ECD971426A0574A /* PBXTargetDependency */,
 			);
 			name = PackageDashboardService;
+			packageProductDependencies = (
+			);
 			productName = PackageDashboardService;
 			productReference = 129BFE5D1FAAA045AC2F1A0A /* PackageDashboardService.framework */;
 			productType = "com.apple.product-type.framework";
@@ -383,6 +393,8 @@
 				2E1193F5DBEA1C987484767B /* PBXTargetDependency */,
 			);
 			name = PackageDashboardUITests;
+			packageProductDependencies = (
+			);
 			productName = PackageDashboardUITests;
 			productReference = 88E352F1E4360463F396E6F8 /* PackageDashboardUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -404,6 +416,8 @@
 				D5CD116479D3706743AD55B4 /* PBXTargetDependency */,
 			);
 			name = PackageDashboardApp;
+			packageProductDependencies = (
+			);
 			productName = PackageDashboardApp;
 			productReference = CEE31D51AD59D3E21B940BAA /* PackageDashboardApp.app */;
 			productType = "com.apple.product-type.application";
@@ -437,7 +451,11 @@
 			);
 			buildRules = (
 			);
+			dependencies = (
+			);
 			name = PackageDashboardCore;
+			packageProductDependencies = (
+			);
 			productName = PackageDashboardCore;
 			productReference = EFD670CDCB5112812CF63F33 /* PackageDashboardCore.framework */;
 			productType = "com.apple.product-type.framework";
@@ -505,30 +523,37 @@
 /* Begin PBXResourcesBuildPhase section */
 		6EC6586508878D4203C26484 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				9CAAAC4A84F974EBCA566F5F /* Localizable.strings in Resources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		938B97946CDFD0C70AA707D8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				F318876F6FB37AEAB41C81CF /* ACKNOWLEDGEMENTS.md in Resources */,
 				E7C7ED5AFE276D6CE5A0E911 /* Assets.xcassets in Resources */,
 				69762478F331FD54DF0F8F76 /* LICENSE.txt in Resources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		117D910E119DA9A76391E797 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				85FE1187A3D13F9E47F7E348 /* FileLocalDataStore.swift in Sources */,
 				009D9FFD713BCD010F92F3BC /* SystemConnectivityMonitor.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8807A8B9E480C82FD6994891 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				AADDBEC14CBF1633650D9DE7 /* ConnectivityMonitoring.swift in Sources */,
 				B34FFBBE65E1F6B705F8B384 /* DashboardModels.swift in Sources */,
@@ -539,18 +564,22 @@
 				AF575E83A878AB1CD9208E17 /* PackageListItem.swift in Sources */,
 				3A92BF395B45A809750CCFD7 /* PackageName.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8BB6361D05DA598F5B827D0C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				83D61104A3C2471559DDE1CC /* AppEnvironment.swift in Sources */,
 				72D2F6130EB6A4DF2F6C28D3 /* ContentView.swift in Sources */,
 				A8B90A77EA0DC759FA08FEBF /* PackageDashboardAbout.swift in Sources */,
 				EE60B71C9357778FECF5D7CA /* PackageDashboardApp.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		9B73F41816CF7B7A46A87261 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				B6BC07FCC85E0B224D0914F9 /* AboutConfiguration.swift in Sources */,
 				4A2028C1814366E2F3C2978A /* AppSection.swift in Sources */,
@@ -562,12 +591,15 @@
 				160A2703C33B3D4BC7E7DE63 /* SettingsView.swift in Sources */,
 				D1A95EE5ABF4D3C465CC7053 /* StatisticsPlaceholderView.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B893968014E68AA8E6D0555C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				14FC6264693DFF4108073078 /* PackageDashboardUITests.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -617,7 +649,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		02EA329118DCC158415B8038 /* Release configuration for PBXProject "s2j-package-dashboard" */ = {
+		02EA329118DCC158415B8038 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -684,7 +716,7 @@
 			};
 			name = Release;
 		};
-		03BE258D3059038A6ABE4B36 /* Debug configuration for PBXNativeTarget "PackageDashboardUIComponents" */ = {
+		03BE258D3059038A6ABE4B36 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -713,7 +745,7 @@
 			};
 			name = Debug;
 		};
-		1079F4E0380EB6DED235CEAE /* Debug configuration for PBXNativeTarget "PackageDashboardApp" */ = {
+		1079F4E0380EB6DED235CEAE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -737,7 +769,7 @@
 			};
 			name = Debug;
 		};
-		7362F242178E02C3E5471DE3 /* Debug configuration for PBXNativeTarget "PackageDashboardCore" */ = {
+		7362F242178E02C3E5471DE3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -766,7 +798,7 @@
 			};
 			name = Debug;
 		};
-		8DF5C3C48809F171ED6286CB /* Release configuration for PBXNativeTarget "PackageDashboardService" */ = {
+		8DF5C3C48809F171ED6286CB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -795,7 +827,7 @@
 			};
 			name = Release;
 		};
-		A430862BBA66EE2310500CE7 /* Release configuration for PBXNativeTarget "PackageDashboardApp" */ = {
+		A430862BBA66EE2310500CE7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -818,7 +850,7 @@
 			};
 			name = Release;
 		};
-		BC7834BD39CDE9D4B2642B20 /* Release configuration for PBXNativeTarget "PackageDashboardUITests" */ = {
+		BC7834BD39CDE9D4B2642B20 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -838,7 +870,7 @@
 			};
 			name = Release;
 		};
-		CBAD25F6EA5A886699B8E668 /* Debug configuration for PBXNativeTarget "PackageDashboardService" */ = {
+		CBAD25F6EA5A886699B8E668 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -867,7 +899,7 @@
 			};
 			name = Debug;
 		};
-		E091C56B5EB2C5D5413E4E45 /* Release configuration for PBXNativeTarget "PackageDashboardCore" */ = {
+		E091C56B5EB2C5D5413E4E45 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -896,7 +928,7 @@
 			};
 			name = Release;
 		};
-		F55E8FD5CDB2E00569E20816 /* Debug configuration for PBXNativeTarget "PackageDashboardUITests" */ = {
+		F55E8FD5CDB2E00569E20816 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -916,7 +948,7 @@
 			};
 			name = Debug;
 		};
-		F69586C8BF84F3E174B6F3CE /* Debug configuration for PBXProject "s2j-package-dashboard" */ = {
+		F69586C8BF84F3E174B6F3CE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -990,7 +1022,7 @@
 			};
 			name = Debug;
 		};
-		FAF5D722D94A7C812D7A6CEE /* Release configuration for PBXNativeTarget "PackageDashboardUIComponents" */ = {
+		FAF5D722D94A7C812D7A6CEE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -1025,50 +1057,56 @@
 		188C3127D88054813E3A6C4C /* Build configuration list for PBXNativeTarget "PackageDashboardApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1079F4E0380EB6DED235CEAE /* Debug configuration for PBXNativeTarget "PackageDashboardApp" */,
-				A430862BBA66EE2310500CE7 /* Release configuration for PBXNativeTarget "PackageDashboardApp" */,
+				1079F4E0380EB6DED235CEAE /* Debug */,
+				A430862BBA66EE2310500CE7 /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 		4B2702A2688BCF16DC0A390E /* Build configuration list for PBXProject "s2j-package-dashboard" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F69586C8BF84F3E174B6F3CE /* Debug configuration for PBXProject "s2j-package-dashboard" */,
-				02EA329118DCC158415B8038 /* Release configuration for PBXProject "s2j-package-dashboard" */,
+				F69586C8BF84F3E174B6F3CE /* Debug */,
+				02EA329118DCC158415B8038 /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 		BE1DAF8CF5ECFB22E435C68B /* Build configuration list for PBXNativeTarget "PackageDashboardService" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CBAD25F6EA5A886699B8E668 /* Debug configuration for PBXNativeTarget "PackageDashboardService" */,
-				8DF5C3C48809F171ED6286CB /* Release configuration for PBXNativeTarget "PackageDashboardService" */,
+				CBAD25F6EA5A886699B8E668 /* Debug */,
+				8DF5C3C48809F171ED6286CB /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 		C46B8C88244DBB8818E1F984 /* Build configuration list for PBXNativeTarget "PackageDashboardCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				7362F242178E02C3E5471DE3 /* Debug configuration for PBXNativeTarget "PackageDashboardCore" */,
-				E091C56B5EB2C5D5413E4E45 /* Release configuration for PBXNativeTarget "PackageDashboardCore" */,
+				7362F242178E02C3E5471DE3 /* Debug */,
+				E091C56B5EB2C5D5413E4E45 /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 		C7051F3CBDBB63BA3FAD4F81 /* Build configuration list for PBXNativeTarget "PackageDashboardUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F55E8FD5CDB2E00569E20816 /* Debug configuration for PBXNativeTarget "PackageDashboardUITests" */,
-				BC7834BD39CDE9D4B2642B20 /* Release configuration for PBXNativeTarget "PackageDashboardUITests" */,
+				F55E8FD5CDB2E00569E20816 /* Debug */,
+				BC7834BD39CDE9D4B2642B20 /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 		E95C8EB8576FE6A7D4A9239E /* Build configuration list for PBXNativeTarget "PackageDashboardUIComponents" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				03BE258D3059038A6ABE4B36 /* Debug configuration for PBXNativeTarget "PackageDashboardUIComponents" */,
-				FAF5D722D94A7C812D7A6CEE /* Release configuration for PBXNativeTarget "PackageDashboardUIComponents" */,
+				03BE258D3059038A6ABE4B36 /* Debug */,
+				FAF5D722D94A7C812D7A6CEE /* Release */,
 			);
-			defaultConfigurationName = Release;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 

@@ -46,6 +46,8 @@
         "release:build-distribution": "./scripts/release-milestones.sh build-distribution",
         "release:package-zip": "./scripts/package-release-zip.sh",
         "release:upload-github-asset": "./scripts/release-milestones.sh upload-github-release",
+        "release:refresh-xcodeproj": "./scripts/refresh-committed-xcodeproj.sh",
+        "release:check-commit-paths": "./scripts/check-release-working-tree.sh --suggest",
         "swift:pin-diff": "./scripts/spm-pin-diff.sh",
         "xcode:generate": "xcodegen generate",
         "format:swift": "swiftformat .",

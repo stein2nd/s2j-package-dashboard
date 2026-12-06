@@ -82,6 +82,7 @@ if [[ "$DO_BUILD" == true ]]; then
     -destination "$S2J_XCODE_DESTINATION" \
     -derivedDataPath "$DERIVED_DATA" \
     CODE_SIGNING_ALLOWED=NO
+  "$ROOT/scripts/refresh-committed-xcodeproj.sh"
 fi
 
 if [[ -z "$SRC" ]]; then

@@ -20,8 +20,8 @@ Usage: ./scripts/release-milestones.sh <milestone>
   after-spm-update     SPM 更新後: swift:ncu → xcode:generate → lint:build
   before-release-build 配布用 Release の前: version:check → swift:ncu
   after-release-build  Release ビルド後: ack:doctor → ack:generate
-  before-tag-push      タグ push 前: version:check → swift:ncu → lint:docs
-  build-distribution   build:release → ack:doctor → ack:generate
+  before-tag-push      タグ push 前: version:check → swift:ncu → lint:docs → 追跡パスがクリーン
+  build-distribution   build:release → ack:doctor → ack:generate → xcodeproj 正規化 → commit 候補表示
   upload-github-release  package-release-zip → gh release upload (タグは package.json 版)
 EOF
 }
@@ -37,6 +37,7 @@ case "$milestone" in
     run_npm swift:ncu
     run_npm xcode:generate
     run_npm lint:build
+    "$ROOT/scripts/refresh-committed-xcodeproj.sh"
     echo "OK: SPM 更新後のゲートを通過しました。続けて Xcode でスモーク (Package / Signing / Run) を推奨します。"
     ;;
   before-release-build)
@@ -51,13 +52,15 @@ case "$milestone" in
     echo "== after-release-build: Release ビルド直後 (ack.config の Release .app を前提) =="
     run_npm ack:doctor
     run_npm ack:generate
-    echo "OK: ACKNOWLEDGEMENTS を更新しました。Run でスモークし、変更をコミットしてください。"
+    "$ROOT/scripts/check-release-working-tree.sh" --suggest
+    echo "OK: ACKNOWLEDGEMENTS を更新しました。Run でスモークし、上記パスをコミットしてください。"
     ;;
   before-tag-push)
     echo "== before-tag-push: git tag / GitHub Release の前 =="
     run_npm version:check
     run_npm swift:ncu
     run_npm lint:docs
+    "$ROOT/scripts/check-release-working-tree.sh" --require-clean
     echo "OK: CHANGELOG.md 追記・コミット・tag v\$(node -p \"require('./package.json').version\") を忘れずに。"
     echo "    gh release create のあと npm run release:upload-github-asset で .app zip を添付します。"
     ;;
@@ -66,7 +69,8 @@ case "$milestone" in
     run_npm build:release
     run_npm ack:doctor
     run_npm ack:generate
-    echo "OK: build/DerivedData に Release .app。ACK が変わったらコミットしてから tag を打ってください。"
+    "$ROOT/scripts/check-release-working-tree.sh" --suggest
+    echo "OK: build/DerivedData に Release .app。上記パスをコミットしてから tag を打ってください。"
     ;;
   upload-github-release)
     echo "== upload-github-release: GitHub Release へ配布 zip を添付 =="

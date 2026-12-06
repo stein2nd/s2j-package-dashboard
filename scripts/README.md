@@ -40,4 +40,10 @@ Cozy Brew 由来の運用スクリプトを **iOS / iPadOS** 向けに読み替�
 
 ONOT 形式の Markdown が `PackageDashboardApp/Resources/ACKNOWLEDGEMENTS.md` に出力され、S2J About Window の謝辞表示に使います。
 
+### リリース commit に含めるパス
+
+`xcodebuild` は `project.pbxproj` / 共有 `.xcscheme` を書き換えるため、ビルド後は [`refresh-committed-xcodeproj.sh`](./refresh-committed-xcodeproj.sh) で **project.yml** から再生成します（`install-applications.sh --build*` と `release-milestones.sh` の該当マイルストーンから自動実行）。
+
+[`check-release-working-tree.sh`](./check-release-working-tree.sh) が、`s2j-package-dashboard.xcodeproj` / `.swiftfpm` / `ACKNOWLEDGEMENTS.md` などの未コミット差分を表示します。`npm run release:before-tag-push` は `--require-clean` で差分があると停止します。
+
 App Store / TestFlight 用の **archive / ipa** は別途 Xcode または CI で署名付きビルドが必要です (現状の zip は Simulator 配布向け)。
