@@ -2,33 +2,33 @@
 
 本プロジェクトの仕様は、下記のドキュメントに分散して定義しています。共通仕様に加え、アプリケーション固有の仕様を参照してください。
 
-## 概要
+## 概要 `{@specs:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、仕様書の入口および目次を定義します。本ファイルはその入口であり、共通仕様と個別仕様に案内します。
 
-## 目的
+## 目的 `{@specs:s-h002}`
 
 本ドキュメントは、プロジェクト仕様の入口の目次です。共通仕様と、本リポジトリの個別仕様に案内します。
 
-## 非目的
+## 非目的 `{@specs:s-h003}`
 
 本ドキュメントは、個別仕様の本文を持ちません。統合見取り図や分割方針の正本になりません。
 
-## 責務
+## 責務 `{@specs:s-h004}`
 
 仕様ファイルの名簿、カテゴリー、参照資料リンクを維持します。現行ファイル一覧の正本です。
 
-## 非責務
+## 非責務 `{@specs:s-h005}`
 
 分割方針は [`spec_structure.md`](./spec_structure.md)、統合の見取り図は [`spec.md`](./spec.md)、各関心事の本文は各専門仕様を正本とします。
 
-## 共通仕様
+## 共通仕様 `{@specs:s-h006}`
 
 * [Xcode Common Specs (共通仕様)](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/SPECS.md)
 
 共通仕様と本仕様が競合する場合は、プロジェクト固有要件を確認してから適切な仕様を採用します。
 
-## 関連仕様
+## 関連仕様 `{@specs:s-h007}`
 
 ファイルの名簿は本節を正本とします。
 分割方針は [`spec_structure.md`](./spec_structure.md)、統合の見取り図は [`spec.md`](./spec.md) とします。各ファイルの責務本文は、そのファイルの「責務」節とします。関係の見取り図を本仕様に再掲しません。カテゴリーは [`spec_structure.md`](./spec_structure.md) の層分類に合わせます。
@@ -78,9 +78,9 @@
     * [CI/CD 仕様](./cicd.md) — CI/CD パイプライン
 * 実装
     * [実装タスク](../docs_mod/implementation.md) — 進行中 initiative のタスク。時期はユースケースの優先順位
-    * [実装状況](../docs_mod/status.md) — 進行中 initiative の進捗
+    * [実装状況](./status.md) — 現時点の実装スナップショットと100% 完了条件チェックリスト
 
-## 参照資料
+## 参照資料 `{@specs:s-h008}`
 
 * 仕様書の細分化
     * [SwiftUI - Apple Developer Documentation](https://developer.apple.com/documentation/SwiftUI)
@@ -188,11 +188,11 @@
     * [Preserving your app’s model data across launches | Apple Developer Documentation](https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches)
 * Android ストレージ仕様
     * [データ ストレージとファイル ストレージの概要 | App data and files | Android Developers](https://developer.android.com/training/data-storage?authuser=108)
-    * [アプリ固有のファイルにアクセスする | App data and files | Android Developers](https://developer.android.com/training/data-storage/app-specific)
+    * [アプリケーション固有のファイルにアクセスする | App data and files | Android Developers](https://developer.android.com/training/data-storage/app-specific)
     * [Room を使用してローカル データベースにデータを保存する | App data and files | Android Developers](https://developer.android.com/training/data-storage/room?hl=ja)
-    * [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore)
+    * [アプリケーション アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore)
     * [セキュリティ ガイドライン | Security | Android Developers](https://developer.android.com/privacy-and-security/security-tips)
-    * [アプリのセキュリティを強化する | Security | Android Developers](https://developer.android.com/privacy-and-security/security-best-practices)
+    * [アプリケーションのセキュリティを強化する | Security | Android Developers](https://developer.android.com/privacy-and-security/security-best-practices)
 * CI/CD 仕様
     * [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
     * [runner-images/images/macos/xcode-27-Readme.md at main · actions/runner-images · GitHub](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-Readme.md)

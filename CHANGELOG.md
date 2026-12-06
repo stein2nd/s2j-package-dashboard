@@ -2,6 +2,43 @@
 
 ## unreleased
 
+## 0.0.7 - 2026-12-06
+
+### Added
+
+* Cozy Brew 型のモジュール構成: `PackageDashboardApp/`、`Sources/PackageDashboard{Core,Service,UIComponents}/`、`Tests/` (Core / Service / UIComponents / UI)
+* Xcode スキーム `PackageDashboardApp`、製品名 `PackageDashboard.app` (`project.yml` 正本)
+* 設定 → About: [S2J About Window](https://github.com/stein2nd/s2j-about-window) の `AboutView` と `PackageDashboardAbout`
+* UI 文言の `en.lproj` / `ja.lproj` `Localizable.strings` と `L10n` ヘルパー、`npm run l10n:check-ja` / `l10n:sync-ja`
+* 謝辞生成: `ack.config.json` (`preset: ios-app`)、`onot.yaml`、`npm run ack:{init,doctor,generate}`、`scripts/sync-ack-host-from-package.mjs` (`package.json` のバージョン・ライセンスを Components 表に同期)
+* iOS ビルド・リリース用スクリプト群 (`install-applications.sh`、`ios-app-config.sh`、バージョン同期 `sync-app-version.mjs` など) と [`scripts/README.md`](./scripts/README.md)
+* `docs/status.md`、単一 `.app` 検証 `verify-single-instance-policy.sh`
+
+### Changed
+
+* 最低デプロイターゲットを **iOS / iPadOS v18.0** に変更 (S2J About Window に合わせる)
+* `S2JPackageDashboard*` から `PackageDashboard*` にリネーム (SPM ターゲット、ソースツリー、テスト)
+* `package.json` の Swift lint / ビルド / リリース / 謝辞スクリプトを現行プロジェクト名、`PackageDashboardApp` スキーム向けに更新
+* `@s2j/acknowledgements` を **^0.1.20** に更新し、`ios-app` preset で謝辞生成 (旧 `scripts/ack-generate-ios.sh` + `ACK_APP` ワークアラウンドを廃止)
+* `.github/workflows/swift-test.yml` を新スキーム・構成に追随
+* `Package.swift` / `Package.resolved`: UI 用 SPM 依存 (`S2JAboutWindow` 等) とテストターゲット分割
+
+### Removed
+
+* 旧 `S2JPackageDashboardApp/` ツリーおよび重複していた `S2JPackageDashboard*` ディレクトリ
+
+## 0.0.6 - 2026-11-07
+
+### Added
+
+* ローカル Swift 品質チェック用の `.swiftlint.yml`、`.swift-version` (6.3)、`.periphery.yml`
+
+### Changed
+
+* `package.json` の `lint:swiftlint` / `lint:swiftformat` / `lint:periphery` / `format:swift` / `profile:swift` / `lint:build` / `analyze:swift` を iOS 向けに整備 (XcodeGen 前提、`S2JPackageDashboard-iOS` スキーム、シミュレーター destination)
+* SwiftFormat に合わせて Sources / Tests / App のスタイルを調整
+* 未使用だった `ContentView.swift` を削除 (エントリは `RootView` を使用)
+
 ## 0.0.5 - 2026-11-06
 
 ### Added

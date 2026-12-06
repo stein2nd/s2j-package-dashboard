@@ -1,6 +1,6 @@
 # S2J Package Dashboard - iOS/iPadOS ストレージ仕様
 
-## 概要
+## 概要 `{@ios_spec:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、iOS/iPadOS 実装でのストレージ・アーキテクチャーを定義します。
 
@@ -44,11 +44,11 @@ CloudKit/iCloud 同期は、複数デバイス UX の要求が明確になった
 * [`architecture.md`](./architecture.md)
 * [`kmp_spec.md`](./kmp_spec.md)
 
-## 目的
+## 目的 `{@ios_spec:s-h002}`
 
 本仕様は、iOS/iPadOS におけるストレージ実装差分を定義します。SwiftData、Keychain、ファイル配置など、プラットフォーム固有の保存方法を対象とします。
 
-## 非目的
+## 非目的 `{@ios_spec:s-h003}`
 
 本仕様では、下記を初期実装の必須要件としません。
 
@@ -60,11 +60,11 @@ CloudKit/iCloud 同期は、複数デバイス UX の要求が明確になった
 * 独自バックアップ・フォーマット
 * バックグラウンド統計コレクションの保証
 
-## 責務
+## 責務 `{@ios_spec:s-h004}`
 
 iOS/iPadOS の永続化ストレージ、キャッシュ・ストレージ、スナップショット・ストレージ、ユーザー設定 (Preference)、クレデンシャル (資格情報) の実装差分を定義します。
 
-## 非責務
+## 非責務 `{@ios_spec:s-h005}`
 
 方針の正本は、下記とします。
 
@@ -76,7 +76,7 @@ iOS/iPadOS の永続化ストレージ、キャッシュ・ストレージ、ス
 * 検証の種類: [`testing_spec.md`](./testing_spec.md)
 * ドメイン型 / ルール / アーキテクチャー: [`models_spec.md`](./models_spec.md) / [`domain_rules.md`](./domain_rules.md) / [`architecture.md`](./architecture.md)
 
-## 基本方針
+## 基本方針 `{@ios_spec:s-h006}`
 
 iOS/iPadOS のストレージは、下記の原則に従います。層の分離、クレデンシャル (資格情報) 分離、キャッシュと永続化の区別、スナップショットの不変条件は [`architecture.md`](./architecture.md) / [`authentication_spec.md`](./authentication_spec.md) / [`cache_spec.md`](./cache_spec.md) / [`storage_spec.md`](./storage_spec.md) / [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「その原則を SwiftData / Keychain に載せる」ことを定めます。
@@ -88,7 +88,7 @@ iOS/iPadOS のストレージは、下記の原則に従います。層の分離
 5. CloudKit/iCloud 同期は、初期実装の必須要件としない
 6. 将来の Kotlin Multiplatform (KMP) 移行を妨げない構造とする
 
-## 初期実装のおすすめ
+## 初期実装のおすすめ `{@ios_spec:s-h007}`
 
 初期版では、**「ローカル」ファースト + Keychain** を基本とします。
 
@@ -99,31 +99,31 @@ SwiftData にパッケージ/お気に入り/スナップショット/ユーザ�
 層の依存方向は [`architecture.md`](./architecture.md) を正本とします。
 本節は、「永続化とクレデンシャル (資格情報) を別ストレージに置く」ことのみを定めます。
 
-## 今後の展開
+## 今後の展開 `{@ios_spec:s-h008}`
 
 将来的に、下記の要件が発生した場合、ストレージ・アーキテクチャーを拡張します。共有対象は [`architecture.md`](./architecture.md)、Kotlin Multiplatform (KMP) の HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本節は、「初期実装に先行して導入しない」ことのみを定めます。
 
 これらを初期実装に先行して導入しません。
 
-### Case-1: iPhone/iPad 同期
+### Case-1: iPhone/iPad 同期 `{@ios_spec:s-case-1-iphone-ipad}`
 
 SwiftData ↔ CloudKit。
 
-### Case-2: Android 同期
+### Case-2: Android 同期 `{@ios_spec:s-case-2-android}`
 
 iOS →同期サービス/Android。
 
-### Case-3: Kotlin Multiplatform (KMP) 共有の永続化
+### Case-3: Kotlin Multiplatform (KMP) 共有の永続化 `{@ios_spec:s-case-3-kotlin-multiplatform-kmp}`
 
 KMP リポジトリ→ iOS/Android。
 
-## ストレージ・アーキテクチャー
+## ストレージ・アーキテクチャー `{@ios_spec:s-h012}`
 
 基本的な依存関係は [`architecture.md`](./architecture.md) を正本とします。
 本節は、「iOS ストレージ・アダプタが SwiftData と Keychain であり、UI が SwiftData / Keychain API を直接呼び出してはならない」ことのみを定めます。
 
-## ストレージ・カテゴリー
+## ストレージ・カテゴリー `{@ios_spec:s-h013}`
 
 下記は、iOS/iPadOS でのストレージを分類したものです。ストレージ・カテゴリーを混在させません。
 
@@ -136,14 +136,14 @@ KMP リポジトリ→ iOS/Android。
 | クレデンシャル (資格情報) | API Token 等 | Keychain |
 | 一時データ | 一時ファイル等 | 一時ディレクトリ |
 
-## 永続化データ
+## 永続化データ `{@ios_spec:s-h014}`
 
-### 対象
+### 対象 `{@ios_spec:s-h015}`
 
 永続化データには、アプリケーションを再起動しても保持する必要があるデータを保存します。何を永続化するかは [`storage_spec.md`](./storage_spec.md)、型は [`models_spec.md`](./models_spec.md) を正本とします。
 本節は、「iOS では、それらを SwiftData に置く」ことのみを定めます。
 
-## SwiftData
+## SwiftData `{@ios_spec:s-swiftdata}`
 
 iOS/iPadOS の永続化ストレージには、SwiftData を第一候補とします。
 
@@ -153,7 +153,7 @@ SwiftData は、宣言的なモデル定義と永続化を提供し、ローカ�
 
 ただし、SwiftData の `@Model` 型自体をドメイン・モデルとして扱いません。ドメイン・モデルを SwiftData 永続化モデルにマッピングして、永続化ストアに書きます。
 
-## ドメイン・モデルと永続化モデル
+## ドメイン・モデルと永続化モデル `{@ios_spec:s-h017}`
 
 下記を、明確に分離します。
 
@@ -161,7 +161,7 @@ SwiftData は、宣言的なモデル定義と永続化を提供し、ローカ�
 
 永続化モデルが、ドメイン・モデルの API や不変を規定してはなりません。
 
-### ドメイン
+### ドメイン `{@ios_spec:s-h018}`
 
 ```swift
 struct Package {
@@ -171,7 +171,7 @@ struct Package {
 }
 ```
 
-### 永続化
+### 永続化 `{@ios_spec:s-h019}`
 
 ```swift
 @Model
@@ -182,7 +182,7 @@ final class PackageRecord {
 }
 ```
 
-## 永続化リポジトリ
+## 永続化リポジトリ `{@ios_spec:s-h020}`
 
 アプリケーション層は、SwiftData を直接利用しません。
 
@@ -208,7 +208,7 @@ iOS/iPadOS では、このインターフェースの実装として SwiftData �
 
 `PackageRepository` ← implements `SwiftDataPackageRepository` → SwiftData
 
-## ストレージ・アクター/並行処理
+## ストレージ・アクター/並行処理 `{@ios_spec:s-h021}`
 
 永続化操作は、UI スレッドに直接依存しません。
 
@@ -224,37 +224,37 @@ Apple の Keychain API ドキュメントでも、Keychain 操作は呼び出し
 
 (参考: [SecItemAdd | Apple Developer Documentation](https://developer.apple.com/documentation/security/secitemadd%28_%3A_%3A%29?changes=_2_1&language=objc))
 
-## パッケージ・ストレージ
+## パッケージ・ストレージ `{@ios_spec:s-h022}`
 
 パッケージのローカル表現は、API レスポンスの単純なコピーとしてではなく、アプリケーションが必要とするローカルデータとして保存します。フィールドは [`models_spec.md`](./models_spec.md) / [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「API データ転送オブジェクト (DTO) の完全保存を目的とせず、永続化が必要なものだけを、永続化モデルに変換する」ことのみを定めます。
 
-## お気に入りストレージ
+## お気に入りストレージ `{@ios_spec:s-h023}`
 
 お気に入りの不変条件は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「SwiftData 上でパッケージと別レコードにし、PackageIdentifier で結ぶ」ことのみを定めます。
 
-## 管理対象のパッケージ・ストレージ
+## 管理対象のパッケージ・ストレージ `{@ios_spec:s-h024}`
 
 管理対象とお気に入りの意味の区別は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「SwiftData 上で、両方を同時に保持できる」ことのみを定めます。
 
-## 統計スナップショット・ストレージ
+## 統計スナップショット・ストレージ `{@ios_spec:s-h025}`
 
 統計の長期履歴は、スナップショットとして保存します。行の形は [`storage_spec.md`](./storage_spec.md)、指標の意味は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本節は、「パッケージに対して、複数のスナップショット・レコードを SwiftData に置く」ことのみを定めます。
 
-## SwiftData スナップショット書き込み
+## SwiftData スナップショット書き込み `{@ios_spec:s-swiftdata-2}`
 
 スナップショットの不変条件は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「新しい観測を、新しい SwiftData レコードとして保存する」ことのみを定めます。
 
-## キャッシュ
+## キャッシュ `{@ios_spec:s-h027}`
 
 キャッシュとスナップショットの区別、有効期間/鮮度は [`cache_spec.md`](./cache_spec.md) を正本とします。
 本節は、「iOS/iPadOS のキャッシュ実装差分」のみを定義します。
 
-## `URLCache`
+## `URLCache` `{@ios_spec:s-urlcache}`
 
 HTTP レスポンスのキャッシュには、必要に応じて、`URLCache` / `URLSession` の標準キャッシュ機構を利用します。
 
@@ -262,12 +262,12 @@ HTTP レスポンスのキャッシュには、必要に応じて、`URLCache` /
 
 アプリケーションが意味論的に保持する必要のあるデータは、リポジトリを通じて、永続化ストレージに保存します。
 
-## キャッシュ・レコードとスナップショット・レコード
+## キャッシュ・レコードとスナップショット・レコード `{@ios_spec:s-h029}`
 
 区別の意味は [`cache_spec.md`](./cache_spec.md) / [`storage_spec.md`](./storage_spec.md) を正本とします。
 iOS/iPadOS では、最新 API レスポンスと履歴スナップショットを、同一ストレージ・レコード に保存しません。
 
-## ユーザー設定 (Preference)
+## ユーザー設定 (Preference) `{@ios_spec:s-preference}`
 
 ユーザー設定 (Preference) には `UserDefaults` / `AppStorage` を利用します。ただし、大量データや複雑なリレーションシップを UserDefaults に保存しません。
 
@@ -281,7 +281,7 @@ iOS/iPadOS では、最新 API レスポンスと履歴スナップショット�
 * ソート順序
 * 最後に選択したパッケージの識別子
 
-## クレデンシャル (資格情報)
+## クレデンシャル (資格情報) `{@ios_spec:s-h031}`
 
 認証方針は [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 本節は、「Keychain への保存方法」を定義します。
@@ -293,13 +293,13 @@ Apple は Keychain Services を、パスワードや暗号鍵などの小さな�
 
 (参考: [Keychain services | Apple Developer Documentation](https://developer.apple.com/documentation/security/keychain-services))
 
-## Keychain アーキテクチャー
+## Keychain アーキテクチャー `{@ios_spec:s-keychain}`
 
 Keychain へのアクセスも、専用アダプタを介します。アプリケーション層が `SecItemAdd` 等を直接呼び出してはなりません。
 
 認証サービス→ `CredentialStore` → `KeychainCredentialStore` → Keychain Services
 
-## Keychain アイテム
+## Keychain アイテム `{@ios_spec:s-keychain-2}`
 
 プロバイダごとにクレデンシャル (資格情報) を分離します。Keychain アイテムの識別子は、アプリケーション内で一意に管理します。
 
@@ -312,7 +312,7 @@ Packagist は API Token、GitHub はアクセス Token を別 Keychain アイテ
 * `com.s2j.package-dashboard.packagist.token`
 * `com.s2j.package-dashboard.github.token`
 
-## Keychain アクセシビリティ
+## Keychain アクセシビリティ `{@ios_spec:s-keychain-3}`
 
 クレデンシャル (資格情報) の用途に応じて、可能な限り、制限的な Keychain アクセシビリティを選択します。
 
@@ -322,7 +322,7 @@ Apple も Keychain アイテムについて、用途に応じて、最も制限�
 
 (参考: [Restricting keychain item accessibility | Apple Developer Documentation](https://developer.apple.com/documentation/security/restricting-keychain-item-accessibility?changes=_7_1))
 
-## 生体認証による保護
+## 生体認証による保護 `{@ios_spec:s-h035}`
 
 初期バージョンでは、全 API Token について、毎回 Face ID/Touch ID の要求を必須としません。
 
@@ -332,18 +332,18 @@ Apple の Keychain は、Face ID/Touch ID によるユーザー認証をアク�
 
 (参考: [Accessing Keychain Items with Face ID or Touch ID | Apple Developer Documentation](https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id?changes=la_3))
 
-## クレデンシャル (資格情報) ライフサイクル
+## クレデンシャル (資格情報) ライフサイクル `{@ios_spec:s-h036}`
 
 ライフサイクルの意味 (未認証→認証中→認証済み→有効期限切れ/取り消し済み) は [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 本節は、「Keychain アイテムの追加・更新・削除」に対応づけます。
 
 ユーザーが切断/削除した場合は、Keychain アイテムを削除します。
 
-## クレデンシャル (資格情報) とアプリケーション・データの分離
+## クレデンシャル (資格情報) とアプリケーション・データの分離 `{@ios_spec:s-h037}`
 
 クレデンシャルの削除は、アプリケーション・データの削除を意味しません。Keychain アイテムを消しても、パッケージ/お気に入り/スナップショットは残します。ユーザーが明示的にローカルデータの削除を選択した場合のみ、アプリケーション・データを削除します。
 
-## セキュリティ境界
+## セキュリティ境界 `{@ios_spec:s-h038}`
 
 通常の SwiftData ストアに置いてはならないものは [`authentication_spec.md`](./authentication_spec.md) の禁止リストを正本とします。
 本節は、「SwiftData/UserDefaults/ログに書かないことの実装確認」です。
@@ -357,7 +357,7 @@ Apple の Keychain は、Face ID/Touch ID によるユーザー認証をアク�
 * クラッシュ・レポート
 * スナップショット
 
-## ローカルデータの暗号化
+## ローカルデータの暗号化 `{@ios_spec:s-h039}`
 
 アプリケーションが独自に暗号化データベースを実装することを、初期要件としません。
 
@@ -373,7 +373,7 @@ Apple もセキュリティ・フレームワークにおいて、可能な限�
 
 (参考: [Security | Apple Developer Documentation](https://developer.apple.com/documentation/security))
 
-## バックアップ/復元
+## バックアップ/復元 `{@ios_spec:s-h040}`
 
 初期バージョンでは、ユーザーが明示的にエクスポート/インポートを実行しない限り、アプリケーション・データを独自形式で外部にバックアップしません。
 
@@ -381,7 +381,7 @@ Apple もセキュリティ・フレームワークにおいて、可能な限�
 
 ただし、クレデンシャル (資格情報) のバックアップ・復元については、Keychain のプラットフォーム挙動に依存するため、アプリケーション独自のエクスポートを行いません。
 
-## iCloud Keychain
+## iCloud Keychain `{@ios_spec:s-icloud-keychain}`
 
 クレデンシャル (資格情報) の iCloud Keychain による同期可能性は、プラットフォームの機能として利用できるが、アプリケーションがクレデンシャルを iCloud Drive や CloudKit に独自コピーしてはなりません。
 
@@ -389,7 +389,7 @@ Apple の Keychain と iCloud Keychain の利用範囲は、選択する Keychai
 
 プラットフォーム横断型移行を目的として、クレデンシャルを iCloud から Android に移送するフィクスチャは実装しません。
 
-## CloudKit
+## CloudKit `{@ios_spec:s-cloudkit}`
 
 CloudKit は、下記の理由により、初期バージョンでは必須としません。CloudKit は、将来の iOS/iPadOS 専用同期オプションとして検討します。
 
@@ -399,7 +399,7 @@ CloudKit は、下記の理由により、初期バージョンでは必須と�
 4. プラットフォーム横断型同期を CloudKit に依存させると、Kotlin Multiplatform (KMP) アーキテクチャーと分離しにくくなる
 5. 同期コンフリクト/アカウント変更/オフライン・キュー等の追加設計が必要になる
 
-## SwiftData + CloudKit
+## SwiftData + CloudKit `{@ios_spec:s-swiftdata-cloudkit}`
 
 将来 CloudKit 同期を採用する場合でも、ドメイン・モデルと SwiftData モデルの分離を維持します。
 
@@ -423,30 +423,30 @@ SwiftData は CloudKit によるモデル・データの同期をサポートし
 * 削除
 * iCloud 可用性
 
-## 複数デバイス戦略
+## 複数デバイス戦略 `{@ios_spec:s-h044}`
 
 iPhone/iPad 間でローカルデータを同期する必要が生じた場合、下記の候補を比較します。初期バージョンでは、オプション C またはローカルのみを優先します。
 
-### オプション A — CloudKit
+### オプション A — CloudKit `{@ios_spec:s-a-cloudkit}`
 
 iPhone ↔ CloudKit ↔ iPad。
 
-### オプション B — 外部同期サービス
+### オプション B — 外部同期サービス `{@ios_spec:s-b}`
 
 iPhone ↔ S2J 同期サービス↔ iPad。
 
-### オプション C — エクスポート/インポート
+### オプション C — エクスポート/インポート `{@ios_spec:s-c}`
 
 iPhone →エクスポート→ファイル→インポート→ iPad。
 
-## プラットフォーム横断型ストレージ
+## プラットフォーム横断型ストレージ `{@ios_spec:s-h048}`
 
 Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱いません。将来、KMP 共有ストレージを採用する場合は、SQLDelight 等を候補として別途評価します。
 
 共有対象は [`architecture.md`](./architecture.md)、Kotlin Multiplatform (KMP) の HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本節は、「共有リポジトリ・インターフェースの iOS 実装が SwiftData、Android 実装が Android ストレージである」ことのみを定めます。
 
-## ストレージ移行
+## ストレージ移行 `{@ios_spec:s-h049}`
 
 永続化モデルのスキーマ・バージョンを管理します。移行は、アプリケーション・バージョンと独立して管理できる構造を推奨します。
 
@@ -455,7 +455,7 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 行の互換は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「SwiftData のスキーマ・バージョンを独立管理する」ことのみを定めます。
 
-## 移行ルール
+## 移行ルール `{@ios_spec:s-h050}`
 
 移行では、下記を保証します。
 
@@ -466,7 +466,7 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 * 移行失敗を検知できる
 * 移行後のスキーマ・バージョンを正しく更新する
 
-## 移行失敗
+## 移行失敗 `{@ios_spec:s-h051}`
 
 移行に失敗した場合、ユーザーの既存データを無条件に削除してはならない。
 
@@ -478,29 +478,29 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 * バックアップの復元
 * ローカル・キャッシュのリビルド
 
-## データの削除
+## データの削除 `{@ios_spec:s-h052}`
 
 設定から下記を個別に削除可能とします。削除対象の意味は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「キャッシュ/統計スナップショット/ローカルのパッケージ・データ/お気に入り/クレデンシャル (資格情報) を iOS 設定から個別削除できる」ことのみを定めます。
 
 初期 UI では、すべてを一括削除する場合でも、削除対象を明示します。
 
-## キャッシュの削除
+## キャッシュの削除 `{@ios_spec:s-h053}`
 
 キャッシュは再取得可能なため、ユーザーが削除してもアプリケーション状態を失いません。有効期間は [`cache_spec.md`](./cache_spec.md) を正本とします。
 本節は、「キャッシュの削除→キャッシュ空→次リクエストで、プロバイダからフェッチする」ことのみを定めます。
 
-## スナップショットの削除
+## スナップショットの削除 `{@ios_spec:s-h054}`
 
 統計スナップショットは、ユーザーの履歴データとして扱います。削除方針は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「削除後のチャートが残存データのみを出し、プロバイダから過去スナップショットを自動復元できるとは限らない」ことのみを定めます。
 
-## ストレージのリセット
+## ストレージのリセット `{@ios_spec:s-h055}`
 
 完全なローカルデータ・リセットを提供する場合、永続化データ/キャッシュ/スナップショット/ユーザー設定 (Preference) を対象とします。リセットの意味は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「ストレージのリセット≠クレデンシャル (資格情報) リセットである」「すべて削除時に対象を明示する」ことのみを定めます。
 
-## オフラインの挙動
+## オフラインの挙動 `{@ios_spec:s-h056}`
 
 ローカル永続化データが存在する場合、ネットワーク接続がない状態でも、可能な限り、下記を提供します。
 
@@ -516,12 +516,12 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 * 最終更新
 * オフライン
 
-## ストレージの鮮度
+## ストレージの鮮度 `{@ios_spec:s-h057}`
 
 永続化データには、可能な限り、取得時刻を保持します。鮮度の判定は [`cache_spec.md`](./cache_spec.md)、スナップショット時刻は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「SwiftData 上で `lastFetchedAt` / `collectedAt`、キャッシュで `cachedAt` / `expiresAt` を保持できる」ことのみを定めます。
 
-## ストレージ・ソース
+## ストレージ・ソース `{@ios_spec:s-h058}`
 
 プロバイダ由来のデータには、出典を識別可能な形で保持します。同じ指標名でもプロバイダによって意味が異なる場合があるため、プロバイダ 情報を省略しません。
 
@@ -530,7 +530,7 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 `source = Packagist`
 `source = GitHub`
 
-## ストレージの一貫性
+## ストレージの一貫性 `{@ios_spec:s-h059}`
 
 アプリケーション状態と永続化の状態の間に、不整合が発生しないようにします。
 
@@ -538,18 +538,18 @@ Android 版では iOS/iPadOS の SwiftData を共有ストレージとして扱�
 
 永続化が失敗した場合、成功したように UI を更新してはなりません。
 
-## トランザクション境界
+## トランザクション境界 `{@ios_spec:s-h060}`
 
 複数の永続化操作が一つのドメイン操作を構成する場合、可能な限り、トランザクション/アトミック操作として扱います。
 
 たとえば、お気に入り追加は、「お気に入りの作成」「パッケージ参照の更新」を一つのアトミック操作とします。ただし、永続化実装のトランザクション API をドメイン層に漏らしません。アトミック性の意味は [`domain_rules.md`](./domain_rules.md) を正本とします。
 
-## テスト
+## テスト `{@ios_spec:s-h061}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「SwiftData/Keychain の HOW をインメモリ・ストアで検証できる」ことのみを定めます。
 
-## インメモリ・ストレージ
+## インメモリ・ストレージ `{@ios_spec:s-h062}`
 
 ユニットテスト/プレビューでは、インメモリ・ストレージを利用可能な構造とします。ドメイン・テストが SwiftData に依存しない構造を維持します。
 
@@ -560,16 +560,16 @@ SwiftData はテスト用途などでインメモリ・ストアを構成でき�
 * 本番: 永続化ストア
 * テスト: インメモリ・ストア
 
-## ストレージ失敗の処理
+## ストレージ失敗の処理 `{@ios_spec:s-h063}`
 
 ストレージ・エラーは、アプリケーション・エラーに変換します。層の分類は [`architecture.md`](./architecture.md)、`ApplicationError` は [`models_spec.md`](./models_spec.md) を正本とします。
 本節は、「SwiftData エラー→ PersistenceError →アプリケーション・エラー→ UI エラー状態とし、SwiftData の具体エラータイプを UI に公開しない」ことのみを定めます。
 
-## ログ記録
+## ログ記録 `{@ios_spec:s-h064}`
 
 ストレージ・エラーは、必要に応じて、診断情報として記録します。ただし、Secret をログに含めません。禁止対象は [`security_spec.md`](./security_spec.md) を正本とします。
 
-## パフォーマンス
+## パフォーマンス `{@ios_spec:s-h065}`
 
 ストレージ・アクセスは、必要最小限とします。
 
@@ -581,12 +581,12 @@ SwiftData はテスト用途などでインメモリ・ストアを構成でき�
 * MainActor 上での重い移行
 * MainActor 上での大量データ変換
 
-## 保持の方針
+## 保持の方針 `{@ios_spec:s-h066}`
 
 スナップショットの保持は [`storage_spec.md`](./storage_spec.md)、長期傾向の目的は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本仕様は、「iOS 実装が、独自に削除期限を決めない」ことのみを定めます。
 
-## アプリケーションのライフサイクル
+## アプリケーションのライフサイクル `{@ios_spec:s-h067}`
 
 アプリケーションが下記の状態になっても、ストレージが破綻しないことを保証します。特にバックグラウンド移行時に、可能な限り、未保存データを安全にコミットします。
 
@@ -597,7 +597,7 @@ SwiftData はテスト用途などでインメモリ・ストアを構成でき�
 * 終了
 * 再起動
 
-## バックグラウンド実行
+## バックグラウンド実行 `{@ios_spec:s-h068}`
 
 バックグラウンド実行を、統計コレクションの保証手段として扱いません。
 
@@ -607,11 +607,11 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 
 時計どおりの定期収集が必要になった場合は、外部スケジューラ/バックエンド等を別途検討します。
 
-## アプリケーションの更新
+## アプリケーションの更新 `{@ios_spec:s-h069}`
 
 アプリケーション・バージョンが更新されても、互換性のある永続化データは保持します。「アプリケーション v1→更新→アプリケーション v2」でも既存データを残します。必要な場合は、スキーマ移行します。
 
-## アプリケーションのアンインストール
+## アプリケーションのアンインストール `{@ios_spec:s-h070}`
 
 アプリケーションのアンインストール時に、アプリケーション・データが削除されることを前提とします。
 
@@ -619,7 +619,7 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 
 再インストール時には、既存クレデンシャルが存在する可能性を考慮して、認証状態を検証します。
 
-## プライバシー
+## プライバシー `{@ios_spec:s-h071}`
 
 ローカル・ストレージに保存する情報は、必要最小限とします。
 
@@ -632,7 +632,7 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 * 不要な、個人情報
 * 不要な、リクエスト/レスポンスのログ
 
-## 信頼できる情報源 (SoT)
+## 信頼できる情報源 (SoT) `{@ios_spec:s-sot}`
 
 ストレージに関する責務は、下記のように分離します。
 
@@ -647,28 +647,28 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 | iOS/iPadOS ストレージ | [`ios_spec.md`](./ios_spec.md) |
 | プラットフォーム横断型ストレージ | [`kmp_spec.md`](./kmp_spec.md) |
 
-## 受け入れ条件
+## 受け入れ条件 `{@ios_spec:s-h073}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 永続化対象は [`storage_spec.md`](./storage_spec.md)、復元対象は [`application_state.md`](./application_state.md)、脅威/ログは [`security_spec.md`](./security_spec.md)、オフライン閲覧は [`cache_spec.md`](./cache_spec.md) / [`ui.md`](./ui.md) を正本とします。
 本仕様は、下記の iOS HOW だけを判定します。
 
-### アーキテクチャー
+### アーキテクチャー `{@ios_spec:s-h074}`
 
 * [ ] UI がストレージ API を直接呼び出さない
 * [ ] ドメイン・モデル/リポジトリ・インターフェースが SwiftData に依存しない
 
-### 永続データ
+### 永続データ `{@ios_spec:s-h075}`
 
 * [ ] パッケージ/お気に入り/スナップショットを SwiftData に保存できる
 
-### クレデンシャル (資格情報)
+### クレデンシャル (資格情報) `{@ios_spec:s-h076}`
 
 * [ ] クレデンシャルが Keychain に保存され、SwiftData に保存されない
 * [ ] クレデンシャルを個別に削除できる
 * [ ] Keychain アクセシビリティが適切に設定されている
 
-### 移行
+### 移行 `{@ios_spec:s-h077}`
 
 * [ ] スキーマ・バージョンが管理される
 * [ ] 移行失敗時に、既存データを無条件に削除しない

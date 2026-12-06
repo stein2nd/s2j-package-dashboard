@@ -1,6 +1,6 @@
 # S2J Package Dashboard - Android ストレージ仕様
 
-## 概要
+## 概要 `{@android_spec:s-h001}`
 
 本ドキュメントは、今後のターゲットである Android 版のストレージについて、利用の第一候補を定めます。時期は [`overview.md`](./overview.md) を正本とします。
 
@@ -47,11 +47,11 @@ KMP 共有の永続化、クラウド同期、外部同期サービスは、必�
 * [`architecture.md`](./architecture.md)
 * [`kmp_spec.md`](./kmp_spec.md)
 
-## 目的
+## 目的 `{@android_spec:s-h002}`
 
 本仕様は、Android におけるストレージ実装差分を定義します。Room、DataStore、Keystore など、プラットフォーム固有の保存方法を対象とします。
 
-## 非目的
+## 非目的 `{@android_spec:s-h003}`
 
 本仕様では、下記を初期実装の必須要件としません。
 
@@ -64,11 +64,11 @@ KMP 共有の永続化、クラウド同期、外部同期サービスは、必�
 * Kotlin Multiplatform (KMP) 共有の永続化
 * Android 固有の UI ストレージ・ロジック
 
-## 責務
+## 責務 `{@android_spec:s-h004}`
 
 Android の永続化ストレージ、キャッシュ・ストレージ、スナップショット・ストレージ、ユーザー設定 (Preference)、クレデンシャル (資格情報) の実装差分を定義します。
 
-## 非責務
+## 非責務 `{@android_spec:s-h005}`
 
 方針の正本は、下記とします。
 
@@ -79,7 +79,7 @@ Android の永続化ストレージ、キャッシュ・ストレージ、スナ
 * 検証の種類: [`testing_spec.md`](./testing_spec.md)
 * ドメイン型 / ルール / アーキテクチャー: [`models_spec.md`](./models_spec.md) / [`domain_rules.md`](./domain_rules.md) / [`architecture.md`](./architecture.md)
 
-## 基本方針
+## 基本方針 `{@android_spec:s-h006}`
 
 Android ストレージは、下記の原則に従います。層の分離、クレデンシャル (資格情報) 分離、キャッシュと永続化の区別、スナップショットの不変条件は [`architecture.md`](./architecture.md) / [`authentication_spec.md`](./authentication_spec.md) / [`cache_spec.md`](./cache_spec.md) / [`storage_spec.md`](./storage_spec.md) / [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「その原則を、Room/DataStore/Keystore に載せる」ことを定めます。
@@ -97,14 +97,14 @@ Android の公式ストレージ・ガイドでも、構造化されたアプリ
 
 (参考: [データ ストレージとファイル ストレージの概要 | App data and files | Android Developers](https://developer.android.com/training/data-storage?authuser=108))
 
-## 永続化の第一候補
+## 永続化の第一候補 `{@android_spec:s-h007}`
 
 Android 版の開発に着手するとき、構造化データの利用の第一候補は Room です。ユーザー設定 (Preference) は DataStore、クレデンシャル (資格情報) は Keystore を第一候補とします。
 
 層の依存方向は [`architecture.md`](./architecture.md) を正本とします。
 本節は、「第一候補の構成が、Room にパッケージ/お気に入り/スナップショット、DataStore にユーザー設定 (Preference)、クレデンシャル (資格情報) ストアに Keystore + 暗号化されたストアを置く」ことのみを定めます。
 
-## 今後の展開
+## 今後の展開 `{@android_spec:s-h008}`
 
 将来的に、下記の要件が発生した場合、ストレージ・アーキテクチャーを拡張します。
 
@@ -113,24 +113,24 @@ Android 版の開発に着手するとき、構造化データの利用の第一
 
 これらを初期実装に先行して導入しません。
 
-### Case-1: Android デバイス同期
+### Case-1: Android デバイス同期 `{@android_spec:s-case-1-android}`
 
 Android デバイス A ↔同期サービス↔ Android デバイス B。
 
-### Case-2: iOS/Android 同期
+### Case-2: iOS/Android 同期 `{@android_spec:s-case-2-ios-android}`
 
 iOS →同期サービス/Android。
 
-### Case-3: Kotlin Multiplatform (KMP) 共有の永続化
+### Case-3: Kotlin Multiplatform (KMP) 共有の永続化 `{@android_spec:s-case-3-kotlin-multiplatform-kmp}`
 
 KMP リポジトリ→ iOS/Android。
 
-## ストレージ・アーキテクチャー
+## ストレージ・アーキテクチャー `{@android_spec:s-h012}`
 
 基本的な依存関係は [`architecture.md`](./architecture.md) を正本とします。
 本節は、「Android ストレージ層が Room / DataStore / キャッシュ / Keystore であり、UI がこれらを直接呼び出してはならない」ことのみを定めます。
 
-## ストレージ・カテゴリー
+## ストレージ・カテゴリー `{@android_spec:s-h013}`
 
 下記は、Android でのストレージを分類したものです。各カテゴリーは、用途を明確に分離します。
 
@@ -143,9 +143,9 @@ KMP リポジトリ→ iOS/Android。
 | クレデンシャル (資格情報) | API Token 等 | Keystore + 暗号化されたストレージ |
 | 一時データ | 一時ファイル | キャッシュ/一時ストレージ |
 
-## Room
+## Room `{@android_spec:s-room}`
 
-### 基本方針
+### 基本方針 `{@android_spec:s-h015}`
 
 パッケージ、お気に入り、統計スナップショット等の構造化されたデータについて、Room を利用の第一候補とします。
 
@@ -153,7 +153,7 @@ Room は、SQLite の上に抽象化層を提供し、SQL クエリーのコン�
 
 (参考: [Room を使用してローカル データベースにデータを保存する | App data and files | Android Developers](https://developer.android.com/training/data-storage/room?hl=ja))
 
-## Room アーキテクチャー
+## Room アーキテクチャー `{@android_spec:s-room-2}`
 
 Room は、下記の構造とします。
 
@@ -163,7 +163,7 @@ Room は、下記の構造とします。
 
 アプリケーション→リポジトリ・インターフェース→ Room リポジトリ→ DAO
 
-## ドメイン・モデルと Room エンティティ
+## ドメイン・モデルと Room エンティティ `{@android_spec:s-room-3}`
 
 Room エンティティをドメイン・モデルとして扱いません。ドメイン・モデルを Room エンティティにマッピングして SQLite に書きます。実際のエンティティ定義は [`models_spec.md`](./models_spec.md) に従って決定します。
 
@@ -189,7 +189,7 @@ data class PackageEntity(
 )
 ```
 
-## リポジトリ境界
+## リポジトリ境界 `{@android_spec:s-h018}`
 
 アプリケーション層から見えるのは、リポジトリ・インターフェースとします。
 
@@ -213,7 +213,7 @@ Android では、これを Room リポジトリが実装します。
 
 `RoomPackageRepository` implements `PackageRepository` → DAO → Room。
 
-## DAO
+## DAO `{@android_spec:s-dao}`
 
 DAO は、永続化層の内部の API とします。
 
@@ -228,34 +228,34 @@ DAO を ViewModel や Composable に直接公開しません。
 
 DAO のクエリーは、永続化モデルを返し、リポジトリがドメイン・モデルに変換する構成を基本とします。
 
-## パッケージ・ストレージ
+## パッケージ・ストレージ `{@android_spec:s-h020}`
 
 パッケージのローカル表現は、Packagist API レスポンスの単純なコピーとして保存しません。フィールドは [`models_spec.md`](./models_spec.md) / [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「API データ転送オブジェクト (DTO) をドメイン・モデル/Room エンティティに変換してから保存する」ことのみを定めます。
 
-## お気に入りストレージ
+## お気に入りストレージ `{@android_spec:s-h021}`
 
 お気に入りの不変条件は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「Room 上で、パッケージと別エンティティにする」ことのみを定めます。
 
-## 管理対象のパッケージ・ストレージ
+## 管理対象のパッケージ・ストレージ `{@android_spec:s-h022}`
 
 管理対象とお気に入りの意味の区別は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「Room 上で、両方を同時に持つことが可能」だけを定めます。
 
-## 統計スナップショット・ストレージ
+## 統計スナップショット・ストレージ `{@android_spec:s-h023}`
 
 統計の長期履歴は、Room にスナップショットとして保存します。
 
 行の形は [`storage_spec.md`](./storage_spec.md)、指標の意味は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本節は、「パッケージに対して、複数のスナップショット行を Room に置く」ことのみを定めます。
 
-## Room スナップショット書き込み
+## Room スナップショット書き込み `{@android_spec:s-room-4}`
 
 スナップショットの不変条件は [`domain_rules.md`](./domain_rules.md) を正本とします。
 本節は、「新しい観測を、新しい Room 行として保存する」ことのみを定めます。
 
-## DataStore
+## DataStore `{@android_spec:s-datastore}`
 
 DataStore は、ユーザー設定 (Preference) および小規模なアプリケーション・システム設定 (Configuration) に利用します。
 
@@ -273,7 +273,7 @@ Android 公式では DataStore は、小規模なデータの保存に適して�
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## DataStore と Room の境界
+## DataStore と Room の境界 `{@android_spec:s-datastore-room}`
 
 下記を原則とします。
 
@@ -287,15 +287,15 @@ Android 公式では DataStore は、小規模なデータの保存に適して�
 
 ユーザー設定 (Preference) を Room に保存することを基本としません。逆に、パッケージ/スナップショット等を DataStore に JSON Blob として保存することも、基本としません。
 
-## DataStore タイプ
+## DataStore タイプ `{@android_spec:s-datastore-2}`
 
 DataStore は、用途に応じて、下記を選択します。
 
-### ユーザー設定 (Preference) DataStore
+### ユーザー設定 (Preference) DataStore `{@android_spec:s-preference-datastore}`
 
 単純な Key-Value が適している設定に使用します。
 
-### Proto DataStore
+### Proto DataStore `{@android_spec:s-proto-datastore}`
 
 型付きでスキーマ駆動な設定が必要になった場合に、使用します。
 
@@ -305,7 +305,7 @@ DataStore は 不変な型を扱うことが推奨され、`updateData` によ�
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## DataStore インスタンス
+## DataStore インスタンス `{@android_spec:s-datastore-3}`
 
 同一 DataStore ファイルに対して、複数の DataStore インスタンスを生成しません。
 
@@ -315,7 +315,7 @@ DataStore の公式ドキュメントでも、同一プロセス内で同じフ�
 
 基本構成: アプリケーション→ Singleton DataStore → PreferencesRepository。
 
-## DataStore アクセス
+## DataStore アクセス `{@android_spec:s-datastore-4}`
 
 Composable が DataStore を直接利用してはなりません。
 
@@ -327,12 +327,12 @@ Android 公式も、Compose から DataStore を直接利用せず、リポジ�
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## キャッシュ
+## キャッシュ `{@android_spec:s-h032}`
 
 キャッシュとスナップショットの区別、有効期間/鮮度は [`cache_spec.md`](./cache_spec.md) を正本とします。
 本節は「Android のキャッシュ実装差分」のみを定義します。
 
-## HTTP キャッシュ
+## HTTP キャッシュ `{@android_spec:s-http}`
 
 HTTP レスポンスのキャッシュには、必要に応じて、HTTP クライアントのキャッシュ機構を利用します。
 
@@ -343,12 +343,12 @@ HTTP レスポンスのキャッシュには、必要に応じて、HTTP クラ�
 
 区別は [`cache_spec.md`](./cache_spec.md) を正本とします。
 
-## キャッシュ・エンティティとスナップショット・エンティティ
+## キャッシュ・エンティティとスナップショット・エンティティ `{@android_spec:s-h034}`
 
 区別の意味は [`cache_spec.md`](./cache_spec.md) / [`storage_spec.md`](./storage_spec.md) を正本とします。
 Android では、最新 API レスポンスと履歴スナップショットを同一エンティティに保存しません。
 
-## クレデンシャル (資格情報) ストレージ
+## クレデンシャル (資格情報) ストレージ `{@android_spec:s-h035}`
 
 認証方針は [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 本節は「Android Keystore/セキュア保存の実装差分」を定義します。
@@ -356,7 +356,7 @@ Android では、最新 API レスポンスと履歴スナップショットを�
 何を保存するかは [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 本節は、「平文で永続化ストレージに保存してはならない」ことのみを定めます。
 
-## Android Keystore
+## Android Keystore `{@android_spec:s-android-keystore}`
 
 Android Keystore を暗号鍵の保護に利用します。
 
@@ -366,7 +366,7 @@ Android Keystore は、アプリケーションが使用する暗号鍵を長期
 
 基本構成: クレデンシャル (資格情報) は、暗号化されたストレージに置き、暗号鍵は Android Keystore が保護
 
-## クレデンシャル (資格情報) 暗号化
+## クレデンシャル (資格情報) 暗号化 `{@android_spec:s-h037}`
 
 クレデンシャル本体は、Keystore に保存した暗号鍵を利用して暗号化し、その状態での保存を基本とします。
 
@@ -374,7 +374,7 @@ Android Keystore は、アプリケーションが使用する暗号鍵を長期
 
 暗号鍵: `Android Keystore` という分離を基本とします。
 
-## クレデンシャル (資格情報) ストレージの保存場所
+## クレデンシャル (資格情報) ストレージの保存場所 `{@android_spec:s-h038}`
 
 クレデンシャルの暗号化されたデータは、アプリケーション固有の内部ストレージ等に保存します。外部ストレージに、クレデンシャルを保存してはなりません。
 
@@ -382,24 +382,24 @@ Android の内部ストレージは、アプリケーションごとにサンド
 
 (参考: [アプリ固有のファイルにアクセスする | App data and files | Android Developers](https://developer.android.com/training/data-storage/app-specific))
 
-## クレデンシャル (資格情報) リポジトリ
+## クレデンシャル (資格情報) リポジトリ `{@android_spec:s-h039}`
 
 アプリケーション層は、Keystore/暗号化されたストレージの API を直接利用しません。
 
 認証サービス→ `CredentialStore` → `AndroidCredentialStore` → Android Keystore/暗号化されたストレージ。
 
-## クレデンシャル (資格情報) ライフサイクル
+## クレデンシャル (資格情報) ライフサイクル `{@android_spec:s-h040}`
 
 ライフサイクルの意味 (未認証→認証中→認証済み→有効期限切れ/取り消し済み) は [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 本節は「暗号化されたストレージ/Keystore 上の追加・更新・削除」に対応づけます。
 
 ユーザーが切断/削除した場合は、暗号化クレデンシャルを削除します。
 
-## クレデンシャル (資格情報) とアプリケーション・データの分離
+## クレデンシャル (資格情報) とアプリケーション・データの分離 `{@android_spec:s-h041}`
 
 クレデンシャルの削除は、アプリケーション・データの削除を意味しません。暗号化されたクレデンシャルを消しても、パッケージ/お気に入り/スナップショットは残します。アプリケーション・データの削除は、別操作とします。
 
-## セキュリティ境界
+## セキュリティ境界 `{@android_spec:s-h042}`
 
 Room に置いてはならないものは [`authentication_spec.md`](./authentication_spec.md) の禁止リストを正本とします。
 本節は、「Room/DataStore/ログに書かないことの実装確認」です。
@@ -413,7 +413,7 @@ Room に置いてはならないものは [`authentication_spec.md`](./authentic
 * スナップショット
 * エラー・メッセージ
 
-## 暗号化
+## 暗号化 `{@android_spec:s-h043}`
 
 独自暗号アルゴリズムを実装しません。
 
@@ -423,7 +423,7 @@ Android のセキュリティ・ガイドでも、独自の暗号プロトコル
 
 (参考: [セキュリティ ガイドライン | Security | Android Developers](https://developer.android.com/privacy-and-security/security-tips))
 
-## データ保護
+## データ保護 `{@android_spec:s-h044}`
 
 原則として、アプリケーション固有のデータは、内部ストレージに保存します。外部ストレージを使用する場合は、共有を意図したデータに限定します。
 
@@ -431,7 +431,7 @@ Android 公式でも、他アプリケーションからアクセスさせる必
 
 (参考: [アプリのセキュリティを強化する | Security | Android Developers](https://developer.android.com/privacy-and-security/security-best-practices))
 
-## バックアップ/復元
+## バックアップ/復元 `{@android_spec:s-h045}`
 
 Android では、下記のように、自動バックアップ/デバイス間データ転送の対象になるデータと、対象外にすべきデータを明確に区別します。
 
@@ -445,7 +445,7 @@ DataStore のファイルは、デフォルトで自動バックアップ/デバ
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## クレデンシャル (資格情報) バックアップ
+## クレデンシャル (資格情報) バックアップ `{@android_spec:s-h046}`
 
 クレデンシャルを、Android バックアップ/デバイス間データ転送にそのまま含めることを前提としません。
 
@@ -453,7 +453,7 @@ DataStore のファイルは、デフォルトで自動バックアップ/デバ
 
 プラットフォーム横断型クレデンシャル移行も、実装しません。
 
-## iOS/iPadOS とのバックアップ方針の違い
+## iOS/iPadOS とのバックアップ方針の違い `{@android_spec:s-ios-ipados}`
 
 iOS/iPadOS と Android のストレージ/バックアップ・メカニズムは、同一ではありません。
 
@@ -461,7 +461,7 @@ iOS/iPadOS と Android のストレージ/バックアップ・メカニズム�
 
 Kotlin Multiplatform (KMP) 共有ロジックは、両プラットフォームに共通化するが、バックアップ/復元はプラットフォーム固有の関心事として扱います。
 
-## 並行処理
+## 並行処理 `{@android_spec:s-h048}`
 
 ストレージ・アクセスは、Kotlin コルーチンを利用し、UI スレッドをブロックしません。
 
@@ -474,7 +474,7 @@ DataStore は、コルーチン/フローを前提とした、非同期ストレ
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## フロー/StateFlow
+## フロー/StateFlow `{@android_spec:s-stateflow}`
 
 永続化設定や観測可能なデータは、フローを利用して変更を伝播できる構造とします。
 
@@ -482,14 +482,14 @@ Room/DataStore →フロー→リポジトリ→ ViewModel → StateFlow → Com
 
 Compose は、ストレージ層に直接接続しません。
 
-## プラットフォーム横断型ストレージ
+## プラットフォーム横断型ストレージ `{@android_spec:s-h050}`
 
 iOS/iPadOS と Android で同じ永続化フレームワークを使用することを必須としません。将来、KMP 共有ストレージを採用する場合は、SQLDelight 等を候補として別途評価します。
 
 共有対象は [`architecture.md`](./architecture.md)、Kotlin Multiplatform (KMP) の HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本節は、「共有リポジトリ・インターフェースの iOS 実装が SwiftData、Android 実装の利用の第一候補が Room である」ことのみを定めます。この構成を、初期バージョンの実装にはしません。
 
-## SQLDelight に関する方針
+## SQLDelight に関する方針 `{@android_spec:s-sqldelight}`
 
 将来的に、Kotlin Multiplatform (KMP) 共有ストレージを採用する場合、SQLDelight 等を候補とします。
 
@@ -503,7 +503,7 @@ iOS/iPadOS と Android で同じ永続化フレームワークを使用するこ
 * マッピング・ルール
 * ストレージ・セマンティクス
 
-## ストレージ移行
+## ストレージ移行 `{@android_spec:s-h052}`
 
 Room スキーマ・バージョンを管理します。移行は、アプリケーション・バージョンと独立して管理可能な構造とします。
 
@@ -512,7 +512,7 @@ Room スキーマ v1→ v2→ v3。
 行の互換は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は「Room のスキーマ・バージョンを独立管理する」ことのみを定めます。
 
-## 移行ルール
+## 移行ルール `{@android_spec:s-h053}`
 
 移行では、下記を保証します。
 
@@ -523,13 +523,13 @@ Room スキーマ v1→ v2→ v3。
 * 移行失敗を検知できる
 * 移行後のスキーマ・バージョンを正しく更新する
 
-## 移行失敗
+## 移行失敗 `{@android_spec:s-h054}`
 
 移行に失敗した場合、既存データを無条件に削除してはなりません。移行の破壊的なフォールバックは、明示的な仕様なしに実装しません。
 
 移行失敗→既存データの保持→エラー/リカバリー
 
-## DataStore 破損
+## DataStore 破損 `{@android_spec:s-datastore-5}`
 
 DataStore のファイル破損を想定します。
 
@@ -541,26 +541,26 @@ DataStore は、破損ハンドラを提供しており、破損したファイ�
 
 (参考: [アプリ アーキテクチャー: データレイヤー - DataStore - デベロッパー向け Android | App architecture | Android Developers](https://developer.android.com/topic/libraries/architecture/datastore))
 
-## ストレージの削除
+## ストレージの削除 `{@android_spec:s-h056}`
 
 削除対象の意味は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「キャッシュ / 統計スナップショット / ローカルのパッケージ・データ / お気に入り / クレデンシャル (資格情報) を Android 設定から個別削除でき、クレデンシャルとアプリケーション・データの削除を暗黙に結合しない」ことのみを定めます。
 
-## キャッシュの削除
+## キャッシュの削除 `{@android_spec:s-h057}`
 
 キャッシュは再取得可能であるため、削除してもアプリケーション状態を失いません。
 
 有効期間は [`cache_spec.md`](./cache_spec.md) を正本とします。
 本節は、「キャッシュの削除→キャッシュ空→次リクエストで、プロバイダからフェッチする」ことのみを定めます。
 
-## スナップショットの削除
+## スナップショットの削除 `{@android_spec:s-h058}`
 
 スナップショットは、履歴データとして扱います。
 
 削除方針は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「削除後のチャートが残存データのみを出し、プロバイダから過去スナップショットを復元できるとは限らない」ことのみを定めます。
 
-## 外部ストレージ
+## 外部ストレージ `{@android_spec:s-h059}`
 
 ユーザーがエクスポート/インポートを要求する場合のみ、Android の標準的なドキュメント/共有 UI を利用します。
 
@@ -571,27 +571,27 @@ DataStore は、破損ハンドラを提供しており、破損したファイ�
 3. クレデンシャル (資格情報) を、共有ストレージに置く必要がない
 4. Android ストレージ権限の複雑化を避けられる
 
-## エクスポート/インポート
+## エクスポート/インポート `{@android_spec:s-h060}`
 
 将来的に、統計/パッケージ・データのエクスポートを実装する場合は、アプリケーション固有のストレージとエクスポート・ファイルを明確に分離します。エクスポート・ファイルにクレデンシャル (資格情報) を含めません。
 
 内部ストレージ→エクスポート→ユーザー選択ファイル
 
-## クエリー戦略
+## クエリー戦略 `{@android_spec:s-h061}`
 
 Room クエリーは、用途に応じて、下記のように必要なデータのみ取得します。全パッケージ/全スナップショットを、一度にメモリに読み込みません。
 
 * ダッシュボード: 概要クエリー
 * 統計: 期間固有のスナップショット・クエリー。
 
-## ストレージのリセット
+## ストレージのリセット `{@android_spec:s-h062}`
 
 完全なローカルデータ・リセットを提供する場合、Room データ/キャッシュ/スナップショット/ユーザー設定 (Preference) を対象とします。
 
 リセットの意味は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本節は、「ストレージのリセット≠クレデンシャル (資格情報) リセットである」ことのみを定めます。
 
-## オフラインの挙動
+## オフラインの挙動 `{@android_spec:s-h063}`
 
 ローカル永続化データが存在する場合、ネットワークが利用できなくても、可能な範囲で、下記を提供します。
 
@@ -609,7 +609,7 @@ Room クエリーは、用途に応じて、下記のように必要なデータ
 最終更新: ...
 ```
 
-## ストレージの鮮度
+## ストレージの鮮度 `{@android_spec:s-h064}`
 
 永続化データには、可能な限り、取得時刻を保存します。
 
@@ -620,7 +620,7 @@ Room クエリーは、用途に応じて、下記のように必要なデータ
 * スナップショット: `collectedAt`
 * キャッシュ: `cachedAt`、`expiresAt`
 
-## ストレージ・ソース
+## ストレージ・ソース `{@android_spec:s-h065}`
 
 プロバイダ由来のデータには、出典を識別可能な形で保持します。同じ指標名でもプロバイダによって意味が異なる可能性があるため、プロバイダ情報を省略しません。
 
@@ -629,7 +629,7 @@ Room クエリーは、用途に応じて、下記のように必要なデータ
 * `source = Packagist`
 * `source = GitHub`
 
-## ストレージの一貫性
+## ストレージの一貫性 `{@android_spec:s-h066}`
 
 アプリケーション状態と永続化の状態の整合性を維持します。
 
@@ -637,32 +637,32 @@ Room クエリーは、用途に応じて、下記のように必要なデータ
 
 永続化が失敗した場合、成功したように UI を更新してはなりません。
 
-## トランザクション境界
+## トランザクション境界 `{@android_spec:s-h067}`
 
 複数の永続化操作が一つのドメイン操作を構成する場合、可能な限り、トランザクション/アトミック操作として扱います。
 
 たとえば、お気に入り追加は、「お気に入りの作成」「パッケージ参照の更新」を一つのアトミック操作とします。Room のトランザクション API 等を利用する場合でも、トランザクションの具体 API をドメイン層に漏らしません。アトミック性の意味は [`domain_rules.md`](./domain_rules.md) を正本とします。
 
-## テスト
+## テスト `{@android_spec:s-h068}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「Room/DataStore/Keystore の HOW をインメモリ・ストアで検証できる」ことのみを定めます。
 
-## インメモリ・ストレージ
+## インメモリ・ストレージ `{@android_spec:s-h069}`
 
 ユニットテスト/UI テスト/プレビューでは、インメモリ・データベースを利用できる構造とします。ドメイン・テストは、Room に依存しません。
 
 * 本番: Room 永続化データベース
 * テスト: Room インメモリ・データベース
 
-## ストレージ失敗の処理
+## ストレージ失敗の処理 `{@android_spec:s-h070}`
 
 Android 固有のストレージ・エラーは、アプリケーション・エラーに変換します。
 
 層の分類は [`architecture.md`](./architecture.md)、`ApplicationError` は [`models_spec.md`](./models_spec.md) を正本とします。
 本節は、「Room/DataStore エラー→ PersistenceError →アプリケーション・エラー→ UI エラー状態とし、具体例外を UI に直接公開しない」ことのみを定めます。
 
-## セキュリティ・ログ記録
+## セキュリティ・ログ記録 `{@android_spec:s-h071}`
 
 必要に応じて、ストレージ・エラーは、診断情報として記録します。ただし、Secret をログに含めません。
 
@@ -672,7 +672,7 @@ Android 固有のストレージ・エラーは、アプリケーション・エ
 * 完全な API リクエスト
 * 個人情報
 
-## パフォーマンス
+## パフォーマンス `{@android_spec:s-h072}`
 
 下記を避けます。統計チャートでは、必要な期間/指標のみクエリーします。
 
@@ -683,12 +683,12 @@ Android 固有のストレージ・エラーは、アプリケーション・エ
 * メイン・スレッド 上での大量データ変換
 * DataStore の、頻繁な同期読み取り
 
-## 保持の方針
+## 保持の方針 `{@android_spec:s-h073}`
 
 スナップショットの保持は [`storage_spec.md`](./storage_spec.md)、長期傾向の目的は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本仕様は、「Android 実装が、独自に削除期限を決めない」ことのみを定めます。
 
-## アプリケーションのライフサイクル
+## アプリケーションのライフサイクル `{@android_spec:s-h074}`
 
 ストレージは、下記のライフサイクル変更に耐えられること。
 
@@ -701,7 +701,7 @@ Android 固有のストレージ・エラーは、アプリケーション・エ
 
 Android では、プロセスの終了を前提とし、一時的な UI の状態を永続化ストレージに保存することと、アプリケーション・データの保存を区別します。
 
-## バックグラウンド実行
+## バックグラウンド実行 `{@android_spec:s-h075}`
 
 バックグラウンド実行を、統計コレクションの保証手段としません。
 
@@ -715,7 +715,7 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 * 外部スケジューラ
 * バックエンド
 
-## 一時ファイル
+## 一時ファイル `{@android_spec:s-h076}`
 
 一時ファイルは、アプリケーション・キャッシュ/一時ディレクトリに保存します。
 
@@ -723,14 +723,14 @@ GitHub トラフィックのスナップショットは、初期バージョン�
 
 必要なくなった一時ファイルは、削除します。
 
-## Kotlin Multiplatform (KMP) 境界
+## Kotlin Multiplatform (KMP) 境界 `{@android_spec:s-kotlin-multiplatform-kmp}`
 
 Android ストレージは、KMP 共有ロジックの実装詳細として扱います。Android 固有の API が共有ロジックに侵入してはなりません。
 
 配置は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本節は、「共有ロジックに、ドメイン / アプリケーション / リポジトリ・インターフェース / 統計ロジックを置き、androidMain に Room / DataStore / Keystore を置く」ことのみを定めます。
 
-## バックアップ 境界
+## バックアップ 境界 `{@android_spec:s-h078}`
 
 バックアップ対象は、下記を原則とします。
 
@@ -738,7 +738,7 @@ Android ストレージは、KMP 共有ロジックの実装詳細として扱�
 
 必要に応じて、機密データ/再構築可能データは、除外します。特に、クレデンシャル (資格情報) と暗号鍵は、アプリケーション・データ・バックアップから独立させます。
 
-## プライバシー
+## プライバシー `{@android_spec:s-h079}`
 
 ローカル・ストレージに保存する情報は、必要最小限とします。
 
@@ -751,7 +751,7 @@ Android ストレージは、KMP 共有ロジックの実装詳細として扱�
 * 不要な、個人情報
 * 不要な、リクエスト/レスポンスのログ
 
-## 信頼できる情報源 (SoT)
+## 信頼できる情報源 (SoT) `{@android_spec:s-sot}`
 
 ストレージに関する責務は、下記のように分離します。
 
@@ -767,39 +767,39 @@ Android ストレージは、KMP 共有ロジックの実装詳細として扱�
 | Android ストレージ | [`android_spec.md`](./android_spec.md) |
 | プラットフォーム横断型ストレージ | [`kmp_spec.md`](./kmp_spec.md) |
 
-## 受け入れ条件
+## 受け入れ条件 `{@android_spec:s-h081}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 永続化対象は [`storage_spec.md`](./storage_spec.md)、復元対象は [`application_state.md`](./application_state.md)、脅威/ログは [`security_spec.md`](./security_spec.md)、オフライン閲覧は [`cache_spec.md`](./cache_spec.md) / [`ui.md`](./ui.md) を正本とします。
 本仕様は、下記の Android HOW だけを判定します。
 
-### アーキテクチャー
+### アーキテクチャー `{@android_spec:s-h082}`
 
 * [ ] UI が Room/DataStore/Keystore を直接呼び出さない
 * [ ] ドメイン・モデル/リポジトリ・インターフェースが Room に依存しない
 
-### 永続データ
+### 永続データ `{@android_spec:s-h083}`
 
 * [ ] パッケージ/お気に入り/スナップショットを Room に保存できる
 
-### ユーザー設定 (Preference)
+### ユーザー設定 (Preference) `{@android_spec:s-preference}`
 
 * [ ] ユーザー設定 (Preference) を DataStore に保存できる
 * [ ] 同一 DataStore ファイルに複数インスタンスを生成しない
 
-### クレデンシャル (資格情報)
+### クレデンシャル (資格情報) `{@android_spec:s-h085}`
 
 * [ ] クレデンシャルが平文で保存されず、Room に保存されない
 * [ ] 暗号鍵が Android Keystore で管理される
 * [ ] クレデンシャルを個別に削除できる
 
-### 移行
+### 移行 `{@android_spec:s-h086}`
 
 * [ ] Room スキーマ・バージョンが管理される
 * [ ] 移行失敗時に、既存データを無条件に削除しない
 * [ ] DataStore 破損を適切に扱える
 
-### バックアップ
+### バックアップ `{@android_spec:s-h087}`
 
 * [ ] バックアップ対象が明示されている
 * [ ] クレデンシャル (資格情報) を、通常のバックアップ・データとして扱わない

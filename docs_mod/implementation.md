@@ -1,28 +1,28 @@
 # S2J Package Dashboard - 実装タスク
 
-## 概要
+## 概要 `{@docs_mod_implementation:s-h001}`
 
 本ドキュメントは、進行中の実装 initiative のタスクを管理します。
 
-## 目的
+## 目的 `{@docs_mod_implementation:s-h002}`
 
 フェーズごとの実装タスクと、その状態を保持します。
 
-## 非目的
+## 非目的 `{@docs_mod_implementation:s-h003}`
 
 本ドキュメントは、実装時期や仕様本文を定めません。完了した initiative の記録を、ここに残しません。
 
-## 責務
+## 責務 `{@docs_mod_implementation:s-h004}`
 
 進行中 initiative のタスク一覧と状態を維持します。
 
-## 非責務
+## 非責務 `{@docs_mod_implementation:s-h005}`
 
-実装時期は [`use_cases.md`](../docs/use_cases.md) の優先順位を正本とします。各関心事の本文は、各専門仕様を正本とします。進捗の集計は [`status.md`](./status.md) を正本とします。
+実装時期は [`use_cases.md`](../docs/use_cases.md) の優先順位を正本とします。各関心事の本文は、各専門仕様を正本とします。進捗の集計は [`status.md`](../docs/status.md) を正本とします。
 
 完了した initiative は `docs/archive/{initiative}/` に退避します。索引は `docs/archive/README.md` とします。`docs/` の仕様書は、退避しません。
 
-## 優先順位-1
+## 優先順位-1 `{@docs_mod_implementation:s-h006}`
 
 現行の initiative です。時期は [`use_cases.md` 優先順位-1](../docs/use_cases.md#優先順位-1) を正本とします。
 
@@ -44,7 +44,7 @@ UC-16は、Packagist のクレデンシャル (資格情報) 節と、そこに�
 | UC-22 | オフライン・データを利用する | 未着手 |
 | UC-33 | エラーから復旧する | 未着手 |
 
-## 優先順位-2
+## 優先順位-2 `{@docs_mod_implementation:s-h007}`
 
 時期は [`use_cases.md` 優先順位-2](../docs/use_cases.md#優先順位-2) を正本とします。初期バージョンの最優先ではありません。
 
@@ -64,7 +64,7 @@ UC-32を表示できることの確認は、UC-31に従います。About は、�
 | UC-31 | 設定を変更する | 未着手 |
 | UC-32 | About を表示する | 未着手 |
 
-## 将来予定
+## 将来予定 `{@docs_mod_implementation:s-h008}`
 
 時期は [`use_cases.md` 将来予定](../docs/use_cases.md#将来予定) を正本とします。
 

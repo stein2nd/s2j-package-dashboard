@@ -1,0 +1,45 @@
+/* English (base) — keys are synced to ja via npm run l10n:sync-ja */
+
+"app.name" = "S2J Package Dashboard";
+
+"section.dashboard" = "Dashboard";
+"section.packages" = "Packages";
+"section.statistics" = "Statistics";
+"section.settings" = "Settings";
+
+"dashboard.title" = "Dashboard";
+"dashboard.loading" = "Loading…";
+"dashboard.error.title" = "Couldn’t Load Data";
+"dashboard.error.retry" = "Retry";
+"dashboard.offline" = "You’re offline. Showing data stored on this device.";
+"dashboard.welcome.title" = "Welcome";
+"dashboard.welcome.message" = "You don’t have any managed packages or favorites yet. Configure Packagist credentials to fetch managed packages.";
+"dashboard.myPackages.title" = "Managed Packages";
+"dashboard.myPackages.empty" = "No managed packages";
+"dashboard.favorites.title" = "Favorites";
+"dashboard.favorites.empty" = "No favorites";
+"dashboard.statistics.title" = "Statistics Overview";
+"dashboard.statistics.empty" = "No statistics yet";
+"dashboard.snapshot.title" = "Snapshot";
+"dashboard.snapshot.fresh" = "Data is up to date";
+"dashboard.snapshot.stale" = "Data is stale";
+"dashboard.snapshot.unknown" = "Update status unknown";
+"dashboard.snapshot.lastUpdated" = "Last updated: %@";
+"dashboard.failure.storageUnavailable" = "Couldn’t load local data.";
+
+"packages.title" = "Packages";
+"packages.placeholder" = "Managed and favorite lists, search, and details will be added in a future release.";
+
+"statistics.title" = "Statistics";
+"statistics.placeholder" = "Download statistics and history will appear after Packagist and GitHub integration.";
+
+"settings.title" = "Settings";
+"settings.packagist.title" = "Packagist Credentials";
+"settings.packagist.footer" = "UC-16: Managed packages use Packagist credentials.";
+"settings.packagist.placeholder" = "Keychain storage and Packagist API integration will be added in a future release.";
+"settings.app.section" = "Application";
+"settings.about" = "About";
+"settings.version" = "Version";
+
+"about.primaryLinkTitle" = "GitHub Repository";
+"about.markdown" = "**S2J Package Dashboard** is a SwiftUI app for exploring and managing Packagist packages.";

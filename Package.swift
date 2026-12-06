@@ -3,25 +3,56 @@ import PackageDescription
 
 let package = Package(
     name: "s2j-package-dashboard",
+    defaultLocalization: "en",
     platforms: [
-        .iOS(.v17),
-        .macOS(.v14),
+        .iOS("18.0"),
     ],
     products: [
-        .library(name: "S2JPackageDashboardCore", targets: ["S2JPackageDashboardCore"]),
+        .library(name: "PackageDashboardCore", targets: ["PackageDashboardCore"]),
+        .library(name: "PackageDashboardService", targets: ["PackageDashboardService"]),
+        .library(name: "PackageDashboardUIComponents", targets: ["PackageDashboardUIComponents"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
+        .package(url: "https://github.com/stein2nd/s2j-about-window.git", branch: "main"),
     ],
     targets: [
         .target(
-            name: "S2JPackageDashboardCore",
-            path: "Sources/S2JPackageDashboardCore"
+            name: "PackageDashboardCore",
+            path: "Sources/PackageDashboardCore",
+        ),
+        .target(
+            name: "PackageDashboardService",
+            dependencies: ["PackageDashboardCore"],
+            path: "Sources/PackageDashboardService",
+        ),
+        .target(
+            name: "PackageDashboardUIComponents",
+            dependencies: [
+                "PackageDashboardService",
+                .product(name: "S2JAboutWindow", package: "s2j-about-window"),
+            ],
+            path: "Sources/PackageDashboardUIComponents",
+            resources: [.process("Resources")],
         ),
         .testTarget(
-            name: "S2JPackageDashboardCoreTests",
-            dependencies: ["S2JPackageDashboardCore"],
-            path: "Tests/S2JPackageDashboardCoreTests"
+            name: "PackageDashboardCoreTests",
+            dependencies: ["PackageDashboardCore"],
+            path: "Tests/PackageDashboardCoreTests",
         ),
-    ]
+        .testTarget(
+            name: "PackageDashboardServiceTests",
+            dependencies: ["PackageDashboardService", "PackageDashboardCore"],
+            path: "Tests/PackageDashboardServiceTests",
+        ),
+        .testTarget(
+            name: "PackageDashboardUIComponentsTests",
+            dependencies: [
+                "PackageDashboardUIComponents",
+                "PackageDashboardService",
+                "PackageDashboardCore",
+            ],
+            path: "Tests/PackageDashboardUIComponentsTests",
+        ),
+    ],
 )

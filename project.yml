@@ -1,8 +1,12 @@
+# Platforms: iOS / iPadOS 18+ (SwiftUI)。最小 OS は S2J About Window に合わせる。macOS / Mac Catalyst は対象外。
+# Build Settings 正本: xcode-common-specs docs/PROJECT_YML.md
 name: s2j-package-dashboard
+attributes:
+  LastUpgradeCheck: 2630
 options:
   bundleIdPrefix: com.s2j
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "18.0"
   developmentLanguage: en
   usesTabs: false
   indentWidth: 4
@@ -10,86 +14,187 @@ options:
   xcodeVersion: "26.3"
   projectFormat: xcode16_3
 
+settings:
+  base:
+    SWIFT_VERSION: "6.3"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    DEAD_CODE_STRIPPING: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: PJWXCWS5U5
+    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+  configs:
+    Debug:
+      CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    Release:
+      CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+
+settingGroups:
+  embeddedFramework:
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGN_IDENTITY: "-"
+    DEFINES_MODULE: true
+    GENERATE_INFOPLIST_FILE: YES
+    SWIFT_VERSION: "6.3"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    ENABLE_MODULE_VERIFIER: YES
+    MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: "gnu11 gnu++14"
+
 packages:
-  S2JPackageDashboardCore:
-    path: .
+  s2j-source-list:
+    url: https://github.com/stein2nd/s2j-source-list.git
+    branch: main
+  s2j-about-window:
+    url: https://github.com/stein2nd/s2j-about-window.git
+    branch: main
 
 targets:
-  S2JPackageDashboard-iOS:
+  PackageDashboardApp:
     type: application
     platform: iOS
-    deploymentTarget: "17.0"
+    deploymentTarget: "18.0"
     sources:
-      - path: S2JPackageDashboardApp
+      - path: PackageDashboardApp
         excludes:
-          - "**/*.md"
-          - info.plist
-          - S2JPackageDashboardApp.entitlements
-    dependencies:
-      - package: S2JPackageDashboardCore
-        product: S2JPackageDashboardCore
+          - Resources/LICENSE.txt
+          - Resources/ACKNOWLEDGEMENTS.md
+          - Assets.xcassets
+          - Info.plist
+          - PackageDashboardApp.entitlements
+      - path: PackageDashboardApp/Assets.xcassets
+        buildPhase: resources
+      - path: PackageDashboardApp/Resources/LICENSE.txt
+        buildPhase: resources
+      - path: PackageDashboardApp/Resources/ACKNOWLEDGEMENTS.md
+        buildPhase: resources
+    info:
+      path: PackageDashboardApp/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+        CFBundleLocalizations:
+          - en
+          - ja
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleDisplayName: S2J Package Dashboard
+        CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations~iphone:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: PackageDashboardApp/PackageDashboardApp.entitlements
     settings:
       base:
-        PRODUCT_NAME: S2JPackageDashboard
-        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JPackageDashboard
-        SWIFT_VERSION: "6.3"
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: S2J Package Dashboard
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
-        CODE_SIGN_STYLE: Automatic
-        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.PackageDashboard
+        PRODUCT_NAME: PackageDashboard
+        CODE_SIGN_ENTITLEMENTS: PackageDashboardApp/PackageDashboardApp.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "0.0.7"
+        CURRENT_PROJECT_VERSION: "1"
+        VERSIONING_SYSTEM: "apple-generic"
         TARGETED_DEVICE_FAMILY: "1,2"
-        SUPPORTS_MACCATALYST: false
-        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: true
       configs:
         Debug:
           SWIFT_OPTIMIZATION_LEVEL: -Onone
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
         Release:
           SWIFT_OPTIMIZATION_LEVEL: -O
-
-  S2JPackageDashboardTests-iOS:
-    type: bundle.unit-test
-    platform: iOS
-    deploymentTarget: "17.0"
-    sources:
-      - path: Tests/S2JPackageDashboardAppTests
     dependencies:
-      - target: S2JPackageDashboard-iOS
-      - package: S2JPackageDashboardCore
-        product: S2JPackageDashboardCore
+      - target: PackageDashboardCore
+      - target: PackageDashboardService
+      - target: PackageDashboardUIComponents
+
+  PackageDashboardCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources/PackageDashboardCore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.PackageDashboardCore
+        PRODUCT_NAME: PackageDashboardCore
+
+  PackageDashboardService:
+    type: framework
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources/PackageDashboardService
+    dependencies:
+      - target: PackageDashboardCore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.PackageDashboardService
+        PRODUCT_NAME: PackageDashboardService
+
+  PackageDashboardUIComponents:
+    type: framework
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources/PackageDashboardUIComponents
+        excludes:
+          - Resources/**
+      - path: Sources/PackageDashboardUIComponents/Resources
+        buildPhase: resources
+    dependencies:
+      - target: PackageDashboardService
+      - package: s2j-about-window
+        product: S2JAboutWindow
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.PackageDashboardUIComponents
+        PRODUCT_NAME: PackageDashboardUIComponents
+
+  PackageDashboardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Tests/PackageDashboardUITests
+    dependencies:
+      - target: PackageDashboardApp
     settings:
       base:
-        PRODUCT_NAME: S2JPackageDashboardTests
-        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JPackageDashboardTests
-        SWIFT_VERSION: "6.3"
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.PackageDashboardUITests
+        PRODUCT_NAME: PackageDashboardUITests
+        TEST_TARGET_NAME: PackageDashboardApp
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_STYLE: Automatic
-        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-        # .app 名はホストの PRODUCT_NAME (S2JPackageDashboard.app)。ターゲット名 (S2JPackageDashboard-iOS) ではない。
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/S2JPackageDashboard.app/S2JPackageDashboard"
-        BUNDLE_LOADER: "$(TEST_HOST)"
-      configs:
-        Debug:
-          SWIFT_OPTIMIZATION_LEVEL: -Onone
-        Release:
-          SWIFT_OPTIMIZATION_LEVEL: -O
+        ENABLE_MODULE_VERIFIER: NO
 
 schemes:
-  S2JPackageDashboard-iOS:
+  PackageDashboardApp:
     build:
       targets:
-        S2JPackageDashboard-iOS: all
+        PackageDashboardApp: all
+        PackageDashboardCore: all
+        PackageDashboardService: all
+        PackageDashboardUIComponents: all
+        PackageDashboardUITests: [test]
     test:
       targets:
-        - S2JPackageDashboardTests-iOS
-      destination:
-        platform: iOS Simulator
+        - PackageDashboardUITests
     run:
       config: Debug
-      destination:
-        platform: iOS Simulator
     archive:
-      config: Release

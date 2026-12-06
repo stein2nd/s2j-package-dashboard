@@ -1,6 +1,6 @@
 # S2J Package Dashboard - モデル定義仕様
 
-## 概要
+## 概要 `{@models_spec:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、モデルの構造、層境界および責務を定義します。ドメイン型の正本であり、外部データ転送オブジェクト (DTO)、永続化モデル、UI モデルとの境界も本仕様で定義します。
 
@@ -16,7 +16,7 @@
 * [`api-packagist.md`](./api-packagist.md)
 * [`api-github.md`](./api-github.md)
 
-## 目的
+## 目的 `{@models_spec:s-h002}`
 
 本ドキュメントでは、S2J Package Dashboard で使用するドメイン・モデル、値オブジェクト、Enum、モデル間の関係、および外部/永続化/UI モデルとの層境界を定義します。ドメイン型の正本です。
 
@@ -27,15 +27,15 @@
 * ローカル・ストレージ
 * ユーザーデータ
 
-## 非目的
+## 非目的 `{@models_spec:s-h003}`
 
 本仕様は、画面設計、API エンドポイント、認証フロー、データベース・エンジン選択、チャートのレンダリング、ネットワーク・クライアント実装を目的としません。
 
-## 責務
+## 責務 `{@models_spec:s-h004}`
 
 ドメイン型、値オブジェクト、層境界 (外部データ転送オブジェクト (DTO) ≠ドメイン≠永続化≠ UI)、統計の型とスキーマを定義します。
 
-## 非責務
+## 非責務 `{@models_spec:s-h005}`
 
 * 統計指標の意味、収集方針、可視化: [`statistics_spec.md`](./statistics_spec.md)
 * 正しさのルール: [`domain_rules.md`](./domain_rules.md)
@@ -46,7 +46,7 @@
 * 共有対象 / プラットフォーム固有: [`architecture.md`](./architecture.md)
 * Kotlin Multiplatform (KMP) の HOW: [`kmp_spec.md`](./kmp_spec.md)
 
-## モデル設計原則
+## モデル設計原則 `{@models_spec:s-h006}`
 
 モデル設計では、下記を基本原則とします。
 
@@ -82,7 +82,7 @@
 
    * ロード中/エラー/選択等の UI の状態をドメイン・モデルに含めない。
 
-## モデル・カテゴリー
+## モデル・カテゴリー `{@models_spec:s-h007}`
 
 本アプリケーションのモデルは、下記のカテゴリーに分類します。API データ転送オブジェクト (DTO)、永続性モデル、UI モデルは、別カテゴリーとして扱います。
 
@@ -112,7 +112,7 @@
    * `DownloadStatistics`
    * `RepositoryStatistics`
 
-## モデル層
+## モデル層 `{@models_spec:s-h008}`
 
 モデルを下記の層に分類します。各層は同一の型として扱いません。
 
@@ -128,15 +128,15 @@
 型の例は、[モデル・カテゴリー](#モデルカテゴリー) を正本とします。
 外部 API のレスポンスを、そのままアプリケーション全体のモデルとして使用しません。
 
-## パッケージ
+## パッケージ `{@models_spec:s-h009}`
 
-### 概要
+### 概要 `{@models_spec:s-h010}`
 
 `Package` は、Composer/Packagist 上のパッケージを表現する主要ドメイン・モデルです。
 
 パッケージは、本アプリケーションにおける中心的な「集約ルート」とします。アイデンティティ、メタデータ、バージョン、依存関係、リポジトリ、統計を持ちます。
 
-### アイデンティティ (ID)
+### アイデンティティ (ID) `{@models_spec:s-id}`
 
 パッケージを一意に識別します。
 
@@ -148,7 +148,7 @@ Composer パッケージ名は、下記のような `vendor/package` 形式を�
 * `symfony/console`
 * `composer/composer`
 
-### パッケージ・プロパティ
+### パッケージ・プロパティ `{@models_spec:s-h012}`
 
 実際の Swift 型定義では、任意性およびコレクション型を API 仕様に合わせて確定します。
 
@@ -174,7 +174,7 @@ struct Package {
 }
 ```
 
-### パッケージ・タイプ `PackageType`
+### パッケージ・タイプ `PackageType` `{@models_spec:s-packagetype}`
 
 下記のように、Composer パッケージのタイプを、表現します。未知のタイプを受信した場合には、データを破棄しません。将来追加されるタイプを考慮し、不明値を表現可能とします。
 
@@ -184,15 +184,15 @@ struct Package {
 * `composer-plugin`
 * `composer-installer`
 
-## パッケージ名 `PackageName`
+## パッケージ名 `PackageName` `{@models_spec:s-packagename}`
 
-### 概要
+### 概要 `{@models_spec:s-h015}`
 
 `PackageName` は、Composer パッケージの完全修飾名を表現する、値オブジェクトです。
 
 * 形式: `vendor/package`
 
-### プロパティ
+### プロパティ `{@models_spec:s-h016}`
 
 * `vendor`
 * `package`
@@ -204,7 +204,7 @@ struct Package {
 * package: `docs-linter`
 * fullName: `stein2nd/docs-linter`
 
-### 検証
+### 検証 `{@models_spec:s-h017}`
 
 Composer のパッケージ名仕様を、正本とします。下記を満たさない値は、ドメイン上の有効な `PackageName` として扱いません。
 
@@ -213,9 +213,9 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `package` 部分が存在する
 * 空文字列ではない
 
-## リポジトリ `RepositoryReference`
+## リポジトリ `RepositoryReference` `{@models_spec:s-repositoryreference}`
 
-### 概要
+### 概要 `{@models_spec:s-h019}`
 
 `Repository` は、パッケージに関連付けられたソース・リポジトリを表現します。
 
@@ -228,7 +228,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * デフォルト・ブランチ
 * 統計 `RepositoryStatistics`
 
-### RepositoryProvider
+### RepositoryProvider `{@models_spec:s-repositoryprovider}`
 
 下記のようなリポジトリの「提供元」を表現します。GitHub 以外のプロバイダを将来追加できるようにします。
 
@@ -238,7 +238,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * その他
 * 不明
 
-### RepositoryIdentifier
+### RepositoryIdentifier `{@models_spec:s-repositoryidentifier}`
 
 リポジトリを一意に識別する値オブジェクトです。内部識別子として利用する形式は、別途確定します。
 
@@ -248,7 +248,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
    * 例: `stein2nd/s2j-package-dashboard`
    * プロバイダを含める場合: `github:stein2nd/s2j-package-dashboard`
 
-### RepositoryStatistics
+### RepositoryStatistics `{@models_spec:s-repositorystatistics}`
 
 リポジトリに関連する統計情報を、表現します。GitHub API から取得した値であることを明示可能とします。
 
@@ -260,7 +260,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `contributors`
 * `commits`
 
-## ライセンス `License`
+## ライセンス `License` `{@models_spec:s-license}`
 
 下記のように、パッケージの「ライセンス」を、表現します。未知のライセンス識別子を保持可能とします。
 
@@ -272,7 +272,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `identifier`
 * `displayName`
 
-## 作者 `Author`
+## 作者 `Author` `{@models_spec:s-author}`
 
 パッケージの「作者」を表現します。メールアドレス等の個人情報を、不要な範囲で UI に表示しません。
 
@@ -280,7 +280,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `email?`
 * `homepage?`
 
-## メンテナー `Maintainer`
+## メンテナー `Maintainer` `{@models_spec:s-maintainer}`
 
 パッケージの「メンテナー」を表現します。Packagist 上のメンテナー情報と GitHub 貢献者情報を、同一人物として自動的に統合しません。ID 照合は、別途定義します。
 
@@ -288,13 +288,13 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `username?`
 * `avatarURL?`
 
-## パッケージバージョン `PackageVersion`
+## パッケージバージョン `PackageVersion` `{@models_spec:s-packageversion}`
 
-### 概要
+### 概要 `{@models_spec:s-h027}`
 
 `PackageVersion` は、パッケージの特定バージョンを表現します。パッケージは `PackageVersion` を持ちます。
 
-### プロパティ
+### プロパティ `{@models_spec:s-h028}`
 
 * `version`
 * `normalizedVersion`
@@ -309,7 +309,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `replaces`
 * `provides`
 
-### バージョン `version`
+### バージョン `version` `{@models_spec:s-version}`
 
 `version` は、文字列として保持するだけではなく、比較可能な値として扱います。ただし、外部サービスから取得した原表記を失いません。
 
@@ -318,7 +318,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `rawVersion`
 * `normalizedVersion`
 
-### バージョン安定性 `stability`
+### バージョン安定性 `stability` `{@models_spec:s-stability}`
 
 下記のように、バージョンの安定性を表現します。バージョン文字列から機械的に判定できない場合は、外部データの値を優先します。
 
@@ -329,7 +329,7 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `Dev`
 * `Unknown`
 
-## 放棄状態 `AbandonedStatus`
+## 放棄状態 `AbandonedStatus` `{@models_spec:s-abandonedstatus}`
 
 放棄状態は Boolean ではなく、Replacement パッケージを表現できる構造とします。Packagist API では `abandoned` が `false`、`true`、または推奨 Replacement を示す値になり得るため、単純な Boolean に縮退しません。
 
@@ -339,13 +339,13 @@ Composer のパッケージ名仕様を、正本とします。下記を満た�
 * `abandoned`
 * `replacement` (`PackageReference`)
 
-## 依存関係 `Dependency`
+## 依存関係 `Dependency` `{@models_spec:s-dependency}`
 
-### 概要
+### 概要 `{@models_spec:s-h033}`
 
 `Dependency` は、パッケージが他のパッケージ等に持つ「依存関係」を表現します。
 
-### 依存関係タイプ
+### 依存関係タイプ `{@models_spec:s-h034}`
 
 Composer パッケージの「依存関係タイプ」を区別します。
 
@@ -356,7 +356,7 @@ Composer パッケージの「依存関係タイプ」を区別します。
 * `Replace`
 * `Provide`
 
-### プロパティ
+### プロパティ `{@models_spec:s-h035}`
 
 * `packageName`
 * `constraint`
@@ -369,7 +369,7 @@ Composer パッケージの「依存関係タイプ」を区別します。
 * `constraint`: `^7.0`
 * `type`: `require`
 
-### バージョン制約 `constraint`
+### バージョン制約 `constraint` `{@models_spec:s-constraint}`
 
 下記のように、「バージョン制約」は、文字列として保持しつつ、将来の比較・解析を可能とします。API の原表記を保持します。バージョン制約の解釈ロジックは、ドメイン・ロジックとして実装します。
 
@@ -379,7 +379,7 @@ Composer パッケージの「依存関係タイプ」を区別します。
 * `*`
 * `dev-main`
 
-## リリース `Release`
+## リリース `Release` `{@models_spec:s-release}`
 
 GitHub リポジトリ等における「リリース」を表現します。
 
@@ -392,19 +392,19 @@ Packagist バージョンと GitHub リリースは、別モデルとして扱�
 * `draft`
 * `url`
 
-## パッケージ/リポジトリ間の関係
+## パッケージ/リポジトリ間の関係 `{@models_spec:s-h038}`
 
 パッケージはリポジトリをソースとして参照します (パッケージ≠リポジトリ)。1つのリポジトリから、複数のパッケージが公開される可能性を考慮します。
 
-## 統計 `Statistics`
+## 統計 `Statistics` `{@models_spec:s-statistics}`
 
 統計の型とスキーマは本仕様で定義します。指標の意味、収集方針、プロバイダ差および可視化は、[`statistics_spec.md`](./statistics_spec.md) を正本とします。正しさのルールは、[`domain_rules.md`](./domain_rules.md) を正本とします。
 
-### 概要
+### 概要 `{@models_spec:s-h040}`
 
 `Statistics` は、パッケージまたはリポジトリについて取得した「統計情報」を表現します。統計情報は、単一値ではなく、可能な場合は時系列データとして扱います。
 
-### 統計
+### 統計 `{@models_spec:s-h041}`
 
 * `metric`
 * `value`
@@ -412,14 +412,14 @@ Packagist バージョンと GitHub リリースは、別モデルとして扱�
 * `source`
 * `timestamp`
 
-### 統計の「指標」
+### 統計の `指標` `{@models_spec:s-h042}`
 
 指標識別子は Enum 等の型ケースとして表現します。将来追加される指標を保持可能な設計とします。ケース集合の意味は [`statistics_spec.md` Packagist 指標](./statistics_spec.md#packagist-指標) / [`statistics_spec.md` GitHub 指標](./statistics_spec.md#github-指標) を正本とします。
 本仕様は、「識別子を型ケースとして保持可能」だけを定めます。
 
 加えて `Watchers` / `OpenPullRequests` を型として保持可能とします。
 
-### 統計の「出典」
+### 統計の `出典` `{@models_spec:s-h043}`
 
 下記のように、統計データの「取得元」を表現します。`Calculated` は、本アプリケーションが算出した「派生」指標を表します。
 
@@ -428,7 +428,7 @@ Packagist バージョンと GitHub リリースは、別モデルとして扱�
 * Calculated
 * 不明
 
-### 統計の「期間」
+### 統計の `期間` `{@models_spec:s-h044}`
 
 統計データの「期間」を表現します。
 
@@ -446,7 +446,7 @@ Packagist バージョンと GitHub リリースは、別モデルとして扱�
 期間: Month
 ```
 
-### 統計の点 `StatisticPoint`
+### 統計の点 `StatisticPoint` `{@models_spec:s-statisticpoint}`
 
 * `timestamp`
 * `value`
@@ -457,7 +457,7 @@ Packagist バージョンと GitHub リリースは、別モデルとして扱�
 * `2026-08-02 → 137`
 * `2026-08-03 → 142`
 
-### ダウンロード統計 `DownloadStatistics`
+### ダウンロード統計 `DownloadStatistics` `{@models_spec:s-downloadstatistics}`
 
 Packagist ダウンロードの期間 (累積/日次/月次) の意味は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本仕様は、「それらを `DownloadStatistics` 型として保持できる」「履歴はスナップショットから生成する」ことのみを定めます。
@@ -467,7 +467,7 @@ Packagist ダウンロードの期間 (累積/日次/月次) の意味は [`stat
 * `monthly`
 * `history`
 
-### リポジトリ活動 `RepositoryActivity`
+### リポジトリ活動 `RepositoryActivity` `{@models_spec:s-repositoryactivity}`
 
 GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本仕様は、「`RepositoryActivity` が下記フィールドを保持できる」「現在値と時系列を、型として区別する」ことのみを定めます。
@@ -478,7 +478,7 @@ GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を
 * `pullRequests`
 * `releases`
 
-### パッケージ・ヘルス `PackageHealth`
+### パッケージ・ヘルス `PackageHealth` `{@models_spec:s-packagehealth}`
 
 派生であることは [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 本仕様は、「`PackageHealth` 型のフィールド」だけを定めます。
@@ -489,7 +489,7 @@ GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を
 * `community`
 * `releaseActivity`
 
-## マイ・パッケージ `MyPackage`
+## マイ・パッケージ `MyPackage` `{@models_spec:s-mypackage}`
 
 `MyPackage` は、ユーザーが Packagist 上でメンテナンスするパッケージへの「参照」を表現します。
 
@@ -498,7 +498,7 @@ GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を
 * `packageName`
 * `accountReference`
 
-## お気に入り `Favorite`
+## お気に入り `Favorite` `{@models_spec:s-favorite}`
 
 `Favorite` は、ユーザーが任意に登録したパッケージを表現するユーザー・モデル「お気に入り」です。
 
@@ -508,7 +508,7 @@ GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を
 * `addedAt`
 * `updatedAt`
 
-## アカウント `Account`
+## アカウント `Account` `{@models_spec:s-account}`
 
 `Account` は、外部サービス上の「ユーザー・アカウント」を表現します。クレデンシャル (資格情報) 自体を「アカウント」モデルに含めません。
 
@@ -516,21 +516,21 @@ GitHub 活動指標の意味は [`statistics_spec.md`](./statistics_spec.md) を
 * `identifier`
 * `displayName?`
 
-## `AccountProvider`
+## `AccountProvider` `{@models_spec:s-accountprovider}`
 
 将来のプロバイダ追加を妨げません。
 
 * Packagist
 * GitHub
 
-## クレデンシャル (資格情報) `Credential`
+## クレデンシャル (資格情報) `Credential` `{@models_spec:s-credential}`
 
 `Credential` は、Secret データとして扱います。ドメイン・モデルとして、通常のアプリケーション・データと同じ永続化対象にしてはなりません。実際の Secret 値は、「セキュア・ストレージ・アダプタ」で管理します。
 
 * `provider`
 * `reference`
 
-### Packagist クレデンシャル (資格情報) `PackagistCredential`
+### Packagist クレデンシャル (資格情報) `PackagistCredential` `{@models_spec:s-packagist-packagistcredential}`
 
 Packagist API Token を表現します。
 
@@ -540,7 +540,7 @@ Token の実体を、ドメイン・モデルに直接保持するか否かは�
 * `tokenReference`
 * `tokenType`
 
-### GitHub クレデンシャル (資格情報) `GitHubCredential`
+### GitHub クレデンシャル (資格情報) `GitHubCredential` `{@models_spec:s-github-githubcredential}`
 
 GitHub OAuth/Token 等の認証状態を表現します。
 
@@ -550,12 +550,12 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 * `tokenReference`
 * `scopes?`
 
-## キャッシュ済みパッケージ
+## キャッシュ済みパッケージ `{@models_spec:s-h056}`
 
 キャッシュ方針は [`cache_spec.md`](./cache_spec.md) を正本とします。
 本仕様は、「ドメイン・モデルとキャッシュ・モデルを分離し、`PackageCache` が `cachedAt` / `expiresAt` / `source` / `schemaVersion` を持つ」「キャッシュと統計スナップショットを同一エンティティにしない」「クレデンシャル (資格情報) をキャッシュ・キーに含めない」ことのみを定めます。
 
-## 統計のスナップショット `StatisticsSnapshot`
+## 統計のスナップショット `StatisticsSnapshot` `{@models_spec:s-statisticssnapshot}`
 
 長期統計を保存するため、「取得時点の統計情報」をスナップショットとして保持します。
 
@@ -572,11 +572,11 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 
 目的および保持期間の意味は、[`statistics_spec.md`](./statistics_spec.md) および [`storage_spec.md`](./storage_spec.md) を参照します。
 
-### スナップショットのアイデンティティ (ID)
+### スナップショットのアイデンティティ (ID) `{@models_spec:s-id-2}`
 
 スナップショットは、`Package + Captured At` を基本的な「識別要素」とします。同一時刻に複数のソースから取得する場合、ソースも「識別情報」に含めます。
 
-## モデル間の「関係」
+## モデル間の `関係` `{@models_spec:s-h059}`
 
 下記は、主要な「関係」を示したものです。
 
@@ -585,7 +585,7 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 * パッケージ → バージョン / 依存関係 / リポジトリ
 * リポジトリ → GitHub リポジトリ → リリース / 統計 / 履歴
 
-## 集合境界
+## 集合境界 `{@models_spec:s-h060}`
 
 パッケージを、主要「集合ルート」とします。
 
@@ -593,11 +593,11 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 
 パッケージ集約は `PackageVersion` / 依存関係 / メタデータ。リポジトリ集約は `Release` / `RepositoryStatistics` / `RepositoryActivity`。パッケージとリポジトリは、「参照」によって関連付けます。
 
-## アイデンティティ (ID) 戦略
+## アイデンティティ (ID) 戦略 `{@models_spec:s-id-3}`
 
 各モデルについて、アイデンティティ (ID) と値を明確に区別します。
 
-### エンティティ
+### エンティティ `{@models_spec:s-h062}`
 
 アイデンティティ (ID) を持ちます。
 
@@ -606,7 +606,7 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 * アカウント
 * お気に入り
 
-### 値オブジェクト
+### 値オブジェクト `{@models_spec:s-h063}`
 
 値自体がアイデンティティ (ID) となります。
 
@@ -617,7 +617,7 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 * `License`
 * `StatisticPoint`
 
-## エンティティ vs リファレンス
+## エンティティ vs リファレンス `{@models_spec:s-vs}`
 
 エンティティは、自身が管理する ID とライフサイクルを持ちます。リファレンスは、他エンティティを指すだけです。集約間ではエンティティ自体ではなくリファレンスを使用します。
 
@@ -627,14 +627,14 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 
 お気に入りや依存関係では、完全な `Package` を埋め込みません。
 
-## 任意性
+## 任意性 `{@models_spec:s-h065}`
 
 外部 API から取得できない情報を、無理に空文字列や0に変換しません。たとえば、`null` と0は、意味が異なります。下記を基本とします。
 
 * `null`: 値が存在しない/取得できない
 * 0: 値が存在し、値が0
 
-## 不明値
+## 不明値 `{@models_spec:s-h066}`
 
 外部 API の Enum 等に未知の値が追加された場合、既存アプリケーションがクラッシュしてはなりません。たとえば、下記のように、「フォールバック」を、必要に応じて、提供します。
 
@@ -642,7 +642,7 @@ Secret 自体を通常のドメイン・モデルとして扱いません。
 * RepositoryProvider.Unknown
 * StatisticsSource.Unknown
 
-## API データ転送オブジェクト (DTO) との分離
+## API データ転送オブジェクト (DTO) との分離 `{@models_spec:s-api-dto}`
 
 Packagist API/GitHub API のレスポンスを、直接ドメイン・モデルとして使用しません。API のスキーマ変更によるドメイン・モデルへの影響を最小化します。
 
@@ -657,7 +657,7 @@ Packagist API/GitHub API のレスポンスを、直接ドメイン・モデル�
 
 ドメインから外部 DTO に依存しません。永続化用のシリアライズ形式も、外部 API スキーマとは独立させます。Packagist レスポンスをそのままローカル・データベースに保存しません。
 
-## 永続性モデルとの分離
+## 永続性モデルとの分離 `{@models_spec:s-h068}`
 
 ローカル・ストレージ用モデルをドメイン・モデルと同一にしません。
 
@@ -681,7 +681,7 @@ Packagist API/GitHub API のレスポンスを、直接ドメイン・モデル�
 
 リファレンス先が存在しない場合を許容します。お気に入り先のパッケージが リモート から消えても、お気に入りレコードをただちに破棄しません。統計スナップショットは、パッケージが リモート から消えても履歴として保持可能とします。
 
-## UI モデルとの分離
+## UI モデルとの分離 `{@models_spec:s-ui}`
 
 UI 表示用モデルをドメイン・モデルと同一にしません。たとえば、`Package` と下記は、別概念として扱います。
 
@@ -691,13 +691,13 @@ UI 表示用モデルをドメイン・モデルと同一にしません。た�
 
 UI モデルは、プレゼンテーション層に配置します。
 
-## 日付/時刻
+## 日付/時刻 `{@models_spec:s-h070}`
 
 ドメインでは、日時を「絶対時刻」として扱います。
 
 API から取得した日時は、可能な限り、UTC 基準で保持します。表示時に、ユーザーのロケール/タイムゾーンに変換します。
 
-## URL
+## URL `{@models_spec:s-url}`
 
 URL は、単なる文字列として扱わず、可能な範囲で、URL 型または移植可能な値オブジェクトとして扱います。
 
@@ -711,7 +711,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 ただし、Kotlin Multiplatform (KMP) 移植時の標準ライブラリ差異を考慮し、特定プラットフォームの URL API にドメイン・モデルを強く依存させません。
 
-## 文字列の正規化
+## 文字列の正規化 `{@models_spec:s-h072}`
 
 外部 API から取得した文字列は、ドメイン・モデルに取り込む際に、必要な「正規化」を行います。
 
@@ -722,7 +722,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 * リポジトリ名
 * ライセンス識別子
 
-## モデルの直列化
+## モデルの直列化 `{@models_spec:s-h073}`
 ドメイン・モデル自体を、外部 API の JSON 形式に依存させません。
 
 必要な場合は、専用の「シリアライゼーション・モデル」を定義します。
@@ -731,13 +731,13 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 * ドメイン・モデル⟷シリアライゼーション・モデル
 
-## Kotlin Multiplatform (KMP) の移植性ルール
+## Kotlin Multiplatform (KMP) の移植性ルール `{@models_spec:s-kotlin-multiplatform-kmp}`
 
 共有対象は [`architecture.md`](./architecture.md)、HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本仕様は、「移植候補モデルを 値 / enum / sealed / 不変 / 純粋関数として定義する」ことのみを定めます。
 プラットフォーム固有の API への依存禁止は [`architecture.md`](./architecture.md) の「プラットフォーム固有」を正本とします。
 
-## モデルの「等価性」
+## モデルの `等価性` `{@models_spec:s-h075}`
 
 値オブジェクトは、値によって、「同一性」を判定します。エンティティは、アイデンティティ (ID) によって、「同一性」を判定します。
 
@@ -745,11 +745,11 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 一方、`Package` の「同一性」は、`PackageName` 等のアイデンティティ (ID) を基準とします。
 
-## モデルの「可変性」
+## モデルの `可変性` `{@models_spec:s-h076}`
 
 原則として、ドメイン・モデルは、不変とします。パッケージ情報を更新する場合、oldPackage から newPackage を生成します。部分的な「可変」状態を、ドメイン・モデルに持たせません。
 
-## モデルの「検証」
+## モデルの `検証` `{@models_spec:s-h077}`
 
 モデル生成時に、ドメイン上「不正な値」を検出します。
 
@@ -764,7 +764,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 外部 API の不正レスポンスは、「アダプタ・エラー」として扱い、ドメイン・エラーと区別します。
 
-## モデルの「バージョン管理」
+## モデルの `バージョン管理` `{@models_spec:s-h078}`
 
 ローカル・ストレージに保存するモデルについては、バージョンを管理します。
 
@@ -772,7 +772,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 スキーマ変更時には、「移行」を提供します。ドメイン・モデルの変更と永続性モデルの「移行」を、同一視しません。
 
-## モデルと「プライバシー」
+## モデルと `プライバシー` `{@models_spec:s-h079}`
 
 モデルには、必要以上の個人情報を保持しません。特に下記は、必要最小限とします。公開情報であっても、アプリケーションの目的に不要な情報は、ドメイン・モデルに追加しません。
 
@@ -784,7 +784,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 メンテナーの Email 等は、Dashboard に不要であれば保持しません。
 
-## セキュリティ告知
+## セキュリティ告知 `{@models_spec:s-h080}`
 
 パッケージにセキュリティ告知が存在する場合、パッケージとは独立したエンティティとして扱います。
 
@@ -797,7 +797,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 プロバイダが提供する ID をプライマリ ID とします。存在しない場合は安定した 複合キーを使用します。
 
-## データ所有権
+## データ所有権 `{@models_spec:s-h081}`
 
 エンティティごとに信頼できる情報源 (SoT) を明確にします。アプリケーションは外部データの SoT ではありません。初期範囲 では、アプリケーション側で変更したデータを外部プロバイダに逆同期しません。
 
@@ -812,7 +812,7 @@ URL は、単なる文字列として扱わず、可能な範囲で、URL 型ま
 
 Packagist アカウントから検出した管理パッケージ (`MyPackage`) はお気に入りと混同しません。検出結果の状態 (`Discovered` / `Loaded` / `Unavailable` / `Removed`) はアプリケーション状態として扱い、一時的な取得失敗をただちに `Removed` としません。パッケージ・エンティティ自体に UI ロード の状態を混在させません。
 
-## エラーのモデル
+## エラーのモデル `{@models_spec:s-h082}`
 
 ドメイン層のエラーは、HTTP ステータスや UI 文言と同一にしません。少なくとも、`NotFound`、`Unavailable`、`NotFetched`、`NotAuthorized` を区別し、0と「取得できなかった」を混同しません。
 
@@ -829,11 +829,11 @@ Packagist アカウントから検出した管理パッケージ (`MyPackage`) �
 
 アダプタは、プロバイダ / OS 例外をこれらに写像します。境界の分類 (API →アダプタ→アプリケーション→ UI) は [`architecture.md`](./architecture.md) を正本とします。
 
-## 現行モデルの概要
+## 現行モデルの概要 `{@models_spec:s-h083}`
 
 型の分類は [モデル・カテゴリー](#モデルカテゴリー)、層の分離は [モデル層](#モデル層) を正本とします。
 
-## モデルの「テスト要件」
+## モデルの `テスト要件` `{@models_spec:s-h084}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「下記モデルのユニットテストを必須とする」ことのみを定めます。
@@ -851,7 +851,7 @@ Packagist アカウントから検出した管理パッケージ (`MyPackage`) �
 * `AbandonedStatus`
 * `SecurityAdvisory`
 
-## モデルの「ドキュメント」
+## モデルの `ドキュメント` `{@models_spec:s-h085}`
 
 各公開モデルには、少なくとも、下記を明記します。ドメイン・モデルの説明には、API レスポンスのフィールド名だけを記載しません。
 

@@ -1,6 +1,6 @@
 # S2J Package Dashboard - プロジェクト概要
 
-## 概要
+## 概要 `{@overview:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、プロジェクト概要を定義します。
 
@@ -23,7 +23,7 @@ Packagist API および GitHub API を利用し、パッケージの基本情報
    * ユーザー自身がメンテナンスしていないパッケージ
    * ユーザーが任意に登録し、継続的に参照できるパッケージ
 
-## 目的
+## 目的 `{@overview:s-h002}`
 
 本アプリケーションの主な目的は、Composer パッケージの利用状況と開発状況を、モバイル・デバイスから容易に把握できるようにすることです。
 
@@ -42,7 +42,7 @@ Packagist API および GitHub API を利用し、パッケージの基本情報
 * GitHub リリース
 * その他、取得可能なパッケージ/リポジトリ指標
 
-## 非目的
+## 非目的 `{@overview:s-h003}`
 
 初期バージョンでは、下記を必須機能としません。これらは、将来の拡張候補として扱います。
 
@@ -55,16 +55,16 @@ Packagist API および GitHub API を利用し、パッケージの基本情報
 * 複数デバイス間のクラウド同期
 * 非公開 Packagist への対応
 
-## 責務
+## 責務 `{@overview:s-h004}`
 
 本ドキュメントは、プロジェクトの存在理由、対象ユーザー、基本コンセプトおよび非目標を定義します。入口の目次は [`specs.md`](./specs.md) です。
 
-## 非責務
+## 非責務 `{@overview:s-h005}`
 
 実装方針と層分離は [`architecture.md`](./architecture.md)、Kotlin Multiplatform (KMP) の HOW は [`kmp_spec.md`](./kmp_spec.md)、Viewport は [`ui-viewport.md`](./ui-viewport.md)、認証ライフサイクルは [`authentication_spec.md`](./authentication_spec.md)、脅威・ログは [`security_spec.md`](./security_spec.md)、Keychain / Keystore の HOW は [`ios_spec.md`](./ios_spec.md) / [`android_spec.md`](./android_spec.md) を正本とします。
 個別機能、API、モデル、ストレージ、画面、ナビゲーション等の詳細は、各専門仕様を正本とします。
 
-## 設計原則
+## 設計原則 `{@overview:s-h006}`
 
 本プロジェクトのプロダクト原則は、下記とします。実装方針・層分離は、[`architecture.md`](./architecture.md) を正本とします。
 
@@ -82,11 +82,11 @@ Packagist API および GitHub API を利用し、パッケージの基本情報
 
 ネイティブ UI と Kotlin Multiplatform (KMP) 移植性は [`architecture.md`](./architecture.md)、Viewport 整合性は [`ui-viewport.md`](./ui-viewport.md)、最小権限と認証情報の分離は [`authentication_spec.md`](./authentication_spec.md) / [`architecture.md`](./architecture.md) を正本とします。
 
-## 参考アプリケーション
+## 参考アプリケーション `{@overview:s-h007}`
 
 UI/UX および情報設計の先行研究として、下記を参照します。
 
-### npm Registry
+### npm Registry `{@overview:s-npm-registry}`
 
 『[npm Registry](https://apps.apple.com/jp/app/npm-registry/id1360641778)』アプリケーションを、パッケージ・エクスプローラーとしての情報構造の参考にします。
 
@@ -100,7 +100,7 @@ UI/UX および情報設計の先行研究として、下記を参照します�
 * 統計
 * GitHub 情報
 
-### GitHub
+### GitHub `{@overview:s-github}`
 
 『[GitHub](https://apps.apple.com/jp/app/github/id1477376905)』アプリケーションを、開発者ダッシュボードとしての情報構造の参考にします。
 
@@ -115,9 +115,9 @@ UI/UX および情報設計の先行研究として、下記を参照します�
 
 これらのアプリケーションの UI をそのまま複製することを目的とせず、本アプリケーションの対象ユーザーおよび Composer/Packagist の情報モデルに適した UI に再構成します。
 
-## 基本コンセプト
+## 基本コンセプト `{@overview:s-h010}`
 
-### パッケージ・エクスプローラー
+### パッケージ・エクスプローラー `{@overview:s-h011}`
 
 Packagist 上のパッケージを検索・探索し、パッケージ単位で情報を確認できます。
 
@@ -134,7 +134,7 @@ Packagist 上のパッケージを検索・探索し、パッケージ単位で�
 
 ただし、本アプリケーションは、『npm Registry』の単純な Packagist 版ではなく、Composer/Packagist 固有の情報モデルと GitHub 情報を活用したパッケージ・ダッシュボードを目指します。
 
-### マイ・パッケージ
+### マイ・パッケージ `{@overview:s-h012}`
 
 Packagist アカウントを接続したユーザーについて、自身がメンテナンスするパッケージを自動的にリストアップします。個別にパッケージ名の登録を、ユーザーに要求しないことを基本とします。実装時期は [`use_cases.md` 優先順位-1](./use_cases.md#優先順位-1) の UC-02を正本とします。認証の設定は UC-16を正本とします。
 
@@ -142,7 +142,7 @@ Packagist アカウントを接続したユーザーについて、自身がメ�
 
 Packagist アカウントに関する機能については、必要最小限の権限のみを利用します。
 
-### お気に入り
+### お気に入り `{@overview:s-h013}`
 
 ユーザー自身がメンテナンスしていないパッケージについても、任意に「お気に入り」に登録できます。
 
@@ -154,11 +154,11 @@ Packagist アカウントに関する機能については、必要最小限の�
 * 競合・代替パッケージ
 * 統計を継続的に確認したいパッケージ
 
-## データソース
+## データソース `{@overview:s-h014}`
 
 本アプリケーションでは、主に下記の外部 API を利用します。
 
-### Packagist API
+### Packagist API `{@overview:s-packagist-api}`
 
 Packagist API を、パッケージに関する主要なデータソースとします。主な用途は、下記のとおりです。公開パッケージについては、可能な限り、匿名 API アクセスを利用します。
 
@@ -171,7 +171,7 @@ Packagist API を、パッケージに関する主要なデータソースとし
 * リポジトリ情報
 * Packagist 上のパッケージ情報
 
-### GitHub API
+### GitHub API `{@overview:s-github-api}`
 
 GitHub API をパッケージに関連付けられたリポジトリの情報源とします。主な用途は、下記のとおりです。GitHub の認証が必要な情報については、公開情報と認証情報を明確に区別します。特にリポジトリのトラフィック等、権限を必要とする情報は、ユーザーが適切な GitHub 権限を持つ場合のみ取得対象とします。
 
@@ -186,47 +186,47 @@ GitHub API をパッケージに関連付けられたリポジトリの情報源
 * リポジトリの統計
 * その他、取得可能なリポジトリ指標
 
-## 統計情報
+## 統計情報 `{@overview:s-h017}`
 
 本アプリケーションでは、統計情報を単なる数値の一覧ではなく、時系列および比較可能なデータとして可視化します。扱う指標と意味は [`statistics_spec.md`](./statistics_spec.md) を正本とします。
 
-### パッケージの統計情報
+### パッケージの統計情報 `{@overview:s-h018}`
 
 Packagist をデータソースとします。
 
-### リポジトリの統計情報
+### リポジトリの統計情報 `{@overview:s-h019}`
 
 GitHub をデータソースとします。
 
-### 派生の統計情報
+### 派生の統計情報 `{@overview:s-h020}`
 
 Packagist および GitHub から取得したデータを組み合わせ、本アプリケーション独自の派生指標の提供を将来検討します。派生指標は、外部サービスが提供する公式指標ではなく、本アプリケーションが独自に算出した指標であることを明示します。
 
-## 過去の統計情報
+## 過去の統計情報 `{@overview:s-h021}`
 
 外部 API から取得できる統計情報には、取得可能な期間や保持期間に制約が存在する場合があります。収集の意味は [`statistics_spec.md`](./statistics_spec.md)、永続化は [`storage_spec.md`](./storage_spec.md) を正本とします。
 本仕様は、「長期統計のためにスナップショットをローカル保存する」「初期実装で外部サーバーを必須としない」ことだけを述べます。
 
 複数デバイス間の統計データ同期については、別途仕様を定義します。
 
-## 認証とセキュリティ
+## 認証とセキュリティ `{@overview:s-h022}`
 
 公開情報に認証を要求しないことは、[設計原則](#設計原則) を正本とします。
 認証ライフサイクルと許可状態は [`authentication_spec.md`](./authentication_spec.md)、脅威・ログは [`security_spec.md`](./security_spec.md) を正本とします。
 
-### Packagist
+### Packagist `{@overview:s-packagist}`
 
 公開パッケージの検索・閲覧・統計取得に、認証を必須としません。アカウント紐付けと Token の方針は [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 
-### GitHub
+### GitHub `{@overview:s-github-2}`
 
 公開リポジトリは、可能な限り、匿名アクセスまたは公開 API とします。スコープは [`authentication_spec.md`](./authentication_spec.md) を正本とします。
 
-### 認証情報のストレージ
+### 認証情報のストレージ `{@overview:s-h025}`
 
 認証情報は、通常のアプリケーション・データと分離します。何を置いてよいかは [`authentication_spec.md`](./authentication_spec.md)、保存 HOW は [`ios_spec.md`](./ios_spec.md) / [`android_spec.md`](./android_spec.md) を正本とします。
 
-## データの所有権
+## データの所有権 `{@overview:s-h026}`
 
 本アプリケーションが扱うデータは、下記のように、分類します。ユーザーの認証情報を、本アプリケーションの運営者が管理する外部サーバーに送信することを、初期仕様として要求しません。
 
@@ -240,7 +240,7 @@ Packagist および GitHub から取得したデータを組み合わせ、本�
 | Packagist クレデンシャル (資格情報) | Secret | セキュア・ストレージ |
 | GitHub クレデンシャル (資格情報) | Secret | セキュア・ストレージ |
 
-## マルチ・プラットフォーム
+## マルチ・プラットフォーム `{@overview:s-h027}`
 
 初期ターゲットは iOS/iPadOS です。Android は、今後のターゲットです。時期は、本節を正本とします。ネイティブ UI の置き方は [`architecture.md`](./architecture.md) を正本とします。
 
@@ -252,12 +252,12 @@ Android 版に向けて、下記とします。
 * Android UI は、Jetpack Compose とします。Android の永続化ライブラリとして、Room を利用の第一候補とします。置き方は [`android_spec.md`](./android_spec.md) を正本とします。
 * テストは、Android 版の開発に着手したタイミングで、iOS/iPad トラックと Android トラックに分けます。分け方は [`release.md`](./release.md) と [`testing_spec.md`](./testing_spec.md) を正本とします。
 
-## Kotlin Multiplatform (KMP) の移植性
+## Kotlin Multiplatform (KMP) の移植性 `{@overview:s-kotlin-multiplatform-kmp}`
 
 共有対象と優先順位は [`architecture.md`](./architecture.md)、KMP の HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本仕様は、「初期実装が Swift である」ことだけを述べます。
 
-## UI/UX
+## UI/UX `{@overview:s-ui-ux}`
 
 Viewport 整合性は [`ui-viewport.md`](./ui-viewport.md) を正本とします。
 本仕様は、「大量の情報を扱うダッシュボードとして Viewport を品質基準とする」ことだけを述べます。

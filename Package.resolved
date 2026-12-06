@@ -1,6 +1,33 @@
 {
-  "originHash" : "d05e0397a65996fa70642191933591b7ff339559643783b1ce05d80f49e0cffd",
+  "originHash" : "6b7df5397d26fbb4d8683d879d7cec16efc9dcd52a273e1891b3ba404136aa3e",
   "pins" : [
+    {
+      "identity" : "s2j-about-window",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stein2nd/s2j-about-window.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c923dfc1b6523a3c004b12aeecf4e4a0eb738fff"
+      }
+    },
+    {
+      "identity" : "s2j-source-list",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stein2nd/s2j-source-list.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "83dcf0dea5dac86e237fd4ee9b7792bc796b00fd"
+      }
+    },
+    {
+      "identity" : "swift-concurrency-extras",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pointfreeco/swift-concurrency-extras",
+      "state" : {
+        "revision" : "8a4260f7373493435bd21194585c95b72bfdd401",
+        "version" : "1.4.3"
+      }
+    },
     {
       "identity" : "swift-docc-plugin",
       "kind" : "remoteSourceControl",
@@ -17,6 +44,24 @@
       "state" : {
         "revision" : "b45d1f2ed151d057b54504d653e0da5552844e34",
         "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swiftui-math",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/gonzalezreal/swiftui-math",
+      "state" : {
+        "revision" : "0b5c2cfaaec8d6193db206f675048eeb5ce95f71",
+        "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "textual",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/gonzalezreal/textual",
+      "state" : {
+        "revision" : "01b51875a5406eefc95f52a058cb059e7bc94dc4",
+        "version" : "0.5.0"
       }
     }
   ],

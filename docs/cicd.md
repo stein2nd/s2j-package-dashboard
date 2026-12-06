@@ -1,59 +1,59 @@
 # S2J Package Dashboard - CI/CD 仕様
 
-## 概要
+## 概要 `{@cicd:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、CI/CD の方針を定義します。GitHub アクション を使用します。
 
-## 目的
+## 目的 `{@cicd:s-h002}`
 
 本仕様は、CI/CD の方針、ワークフロー、品質ゲート、ビルド、テスト、成果物およびセキュリティを定義します。
 
-## 非目的
+## 非目的 `{@cicd:s-h003}`
 
 本仕様は、アプリケーションのドメイン挙動、ストア提出の可否判断、バージョン番号の意味を再定義しません。
 
-## 責務
+## 責務 `{@cicd:s-h004}`
 
 いつどのジョブが走るか、成果物、パイプライン上のゲート評価、署名/環境、成果物の扱いを定義します。
 
-## 非責務
+## 非責務 `{@cicd:s-h005}`
 
 リリース条件、バージョニング、Apple TestFlight/Google Play、ロールバックは [`release.md`](./release.md) を正本とします。
 アプリケーション本体の仕様は、各専門仕様を正本とします。
 
-## CI/CD の原則
+## CI/CD の原則 `{@cicd:s-ci-cd}`
 
 下記を、基本原則とします。
 
-### すべての変更は、検証可能であるべき
+### すべての変更は、検証可能であるべき `{@cicd:s-h007}`
 
 PR に含まれる変更は、マージ前に自動検証が可能であること。流れは下記とします。
 
 * PR → CI →品質ゲート→マージ
 
-### Main は、常にビルド可能
+### Main は、常にビルド可能 `{@cicd:s-main}`
 
 `main` ブランチは、常にリリース候補 (RC) を生成可能な状態を維持します。流れは下記とします。
 
 * main →ビルド→テスト→リリース候補
 
-### ビルド再現性
+### ビルド再現性 `{@cicd:s-h009}`
 
 同一コミットから生成される成果物は、可能な限り、同一のソース/依存関係/ビルドシステム設定 (Configuration) にもとづくものとします。
 
-### 早く失敗する
+### 早く失敗する `{@cicd:s-h010}`
 
 安価で高速な検証を、先に実行します。順序は、下記とします。
 
 * Lint →静的解析→ユニットテスト→結合テスト→ビルド→ UI テスト→配布
 
-### ソースに Secret なし
+### ソースに Secret なし `{@cicd:s-secret}`
 
 クレデンシャル (資格情報) /証明書/Token/API キー等を、リポジトリにコミットしません。
 
 GitHub アクションでは、Secret を必要なジョブに限定して、利用します。
 
-## CI/CD プラットフォーム
+## CI/CD プラットフォーム `{@cicd:s-ci-cd-2}`
 
 下記に配置します。
 
@@ -72,7 +72,7 @@ GitHub アクションでは、Secret を必要なジョブに限定して、利
 
 実際のワークフローは、実装上の保守性を考慮して統合してかまいません。
 
-### リポジトリ上のワークフロー (現状)
+### リポジトリ上のワークフロー (現状) `{@cicd:s-h013}`
 
 2026-11-06時点の実装は、下記の通りです。詳細は `.github/workflows/` を正本とします。
 
@@ -85,7 +85,7 @@ GitHub アクションでは、Secret を必要なジョブに限定して、利
 * ランナー: Swift / iOS は `macos-26`、ドキュメント Lint は `ubuntu-latest`
 * Xcode: Swift v6.3+ (`swift-tools-version: 6.3`) のため、CI では Xcode v26.5を優先し、利用可能な v26.x アプリケーションを `xcode-select` で選択します
 
-#### JavaScript ランタイム (サードパーティ製アクション)
+#### JavaScript ランタイム (サードパーティ製アクション) `{@cicd:s-javascript}`
 
 GitHub ホステッド runner では、Node.js v20向けアクションは非推奨です。JavaScript ベースのアクションは、**Node.js v24ランタイム** のメジャー・タグを用います。
 
@@ -94,13 +94,13 @@ GitHub ホステッド runner では、Node.js v20向けアクションは非推
 
 アクションのバージョンは [サードパーティ製アクションのセキュリティ](#サードパーティ製アクションのセキュリティ) の方針に従い、メジャー・タグまたは SHA で固定します。
 
-#### macOS (`test-macos`)
+#### macOS (`test-macos`) `{@cicd:s-macos-test-macos}`
 
 * `swift test --enable-code-coverage` でユニットテストとカバレッジを取得します
 * Codecov へは `files` でカバレッジ XML のパスを指定します (v5以降、`file` は非推奨)
 * 公開リポジトリで Token 不要のアップロードが有効な場合を除き、`CODECOV_TOKEN` は Secret で渡します
 
-#### iOS シミュレーター・テスト (`test-ios`)
+#### iOS シミュレーター・テスト (`test-ios`) `{@cicd:s-ios-test-ios}`
 
 1. `project.yml` から XcodeGen で Xcode プロジェクトを生成します (`.xcodeproj` はリポジトリにコミットしません)
 2. 利用可能な iOS シミュレーター・ランタイムを、26.1→26.0→18.5→任意の順で選択します
@@ -112,12 +112,12 @@ GitHub ホステッド runner では、Node.js v20向けアクションは非推
 
 iOS の Codecov アップロードは、現状 xcresult からカバレッジ XML を生成していないため **best-effort** とします。レポートがない場合は `handle_no_reports_found` により CI を失敗させません。
 
-#### リリース・ビルド (`build-release`)
+#### リリース・ビルド (`build-release`) `{@cicd:s-build-release}`
 
 * `test-macos` と `test-ios` の成功後に実行します
 * `swift build -c release` の成果物 (`.build/release/`) を GitHub アクション成果物として保存します
 
-## ワークフローの命名
+## ワークフローの命名 `{@cicd:s-h018}`
 
 ワークフロー名は、目的を明確にします。
 
@@ -135,9 +135,9 @@ name: Android
 name: Release
 ```
 
-## トリガーの方針
+## トリガーの方針 `{@cicd:s-h019}`
 
-### PR
+### PR `{@cicd:s-pr}`
 
 基本的に、下記を対象とします。
 
@@ -147,7 +147,7 @@ name: Release
 
 必要に応じて、パス・フィルターを利用します。
 
-### プッシュ
+### プッシュ `{@cicd:s-h021}`
 
 `main` ブランチへのプッシュを対象とします。PR マージ後の状態を検証します。
 
@@ -157,7 +157,7 @@ push:
     - main
 ```
 
-### 手動
+### 手動 `{@cicd:s-h022}`
 
 必要に応じて、`workflow_dispatch` を利用します。
 
@@ -169,7 +169,7 @@ push:
 * 配布リトライ
 * メンテナンス
 
-### リリース
+### リリース `{@cicd:s-h023}`
 
 Git タグまたは GitHub Release をリリース・トリガーとします。
 
@@ -183,7 +183,7 @@ Git タグまたは GitHub Release をリリース・トリガーとします。
 * `v1.1.0`
 * `v1.1.1`
 
-## ブランチ戦略
+## ブランチ戦略 `{@cicd:s-h024}`
 
 下記を利用可能とします。ただし、不要な長期間ブランチを作成しません。
 
@@ -192,7 +192,7 @@ Git タグまたは GitHub Release をリリース・トリガーとします。
 * 修正ブランチ: `fix/*`
 * リリース・ブランチが必要となった場合: `release/*`
 
-## PR 品質ゲート
+## PR 品質ゲート `{@cicd:s-pr-2}`
 
 PR は、下記を満たさなければ、マージできません。各チェックで何をテストするかは [`testing_spec.md`](./testing_spec.md) を正本とします。
 
@@ -208,12 +208,12 @@ PR は、下記を満たさなければ、マージできません。各チェ�
 * ドキュメント: Lint
 * セキュリティ: 依存関係チェック/Secret チェック
 
-## CI パイプライン
+## CI パイプライン `{@cicd:s-ci}`
 
 標準 CI パイプラインの順序は [早く失敗する](#早く失敗する) を正本とします。
 本節は、「PR で Lint/テスト/セキュリティを並列し、ビルド後に、品質ゲートを経てマージする」ことのみを定めます。
 
-## ソース・チェックアウト
+## ソース・チェックアウト `{@cicd:s-h027}`
 
 ワークフローでは、リポジトリをチェックアウトします。
 
@@ -229,7 +229,7 @@ GitHub は、アクションをブランチ名だけで参照するより、バ�
 
 (参考: [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))
 
-## GitHub Token 権限
+## GitHub Token 権限 `{@cicd:s-github-token}`
 
 ワークフローの `GITHUB_TOKEN` は、最小権限とします。
 
@@ -252,7 +252,7 @@ GitHub アクションでは `permissions` により `GITHUB_TOKEN` の権限を
 
 (参考: [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))
 
-## Secret 管理
+## Secret 管理 `{@cicd:s-secret-2}`
 
 Secret は、GitHub アクション Secret / 環境 Secret を使用します。
 
@@ -287,7 +287,7 @@ GitHub の環境 Secret は、その環境を参照するジョブにのみ提�
 
 (参考: [Deployments and environments · github/docs · GitHub](https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/deployments-and-environments.md))
 
-## フォーク PR セキュリティ
+## フォーク PR セキュリティ `{@cicd:s-pr-3}`
 
 フォークからの PR では、Secret を利用するワークフローを実行しません。特に、フォーク PR から Secret アクセスや、リリース/配布しません。フォーク PR では、通常の読み取り専用 CI のみを実行します。
 
@@ -295,7 +295,7 @@ GitHub アクションでは、フォーク/Dependabot 起点のワークフロ�
 
 (参考: [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))
 
-## 依存関係のインストール
+## 依存関係のインストール `{@cicd:s-h031}`
 
 依存関係のインストールは、Lock ファイルを正とします。依存関係のバージョンを、CI 実行ごとに意図せず変化させません。
 
@@ -306,7 +306,7 @@ GitHub アクションでは、フォーク/Dependabot 起点のワークフロ�
 * Composer
 * 将来の Gradle/Kotlin
 
-## Swift パッケージ・マネージャー
+## Swift パッケージ・マネージャー `{@cicd:s-swift}`
 
 Swift パッケージ・マネージャーを利用する場合、下記を基本とします。
 
@@ -317,7 +317,7 @@ CI では、Lock/解決情報を尊重します。
 
 依存関係の更新は、通常の CI と分離し、専用の依存関係の更新ワークフローで検証します。
 
-## Xcode プロジェクト自動生成
+## Xcode プロジェクト自動生成 `{@cicd:s-xcode}`
 
 本プロジェクトでは `project.yml` を XcodeGen の入力として扱う場合、CI でも同じ生成手順を使用します。
 
@@ -327,7 +327,7 @@ CI では、Lock/解決情報を尊重します。
 
 * SoT: `project.yml`
 
-## Xcode バージョン
+## Xcode バージョン `{@cicd:s-xcode-2}`
 
 CI では、Xcode バージョンを明示します。実際のバージョンは、対象 SDK/配布ターゲット/CI ランナーの対応状況に応じて、固定します。
 
@@ -339,7 +339,7 @@ GitHub ホステッド macOS ランナー では、複数の Xcode バージョ�
 
 (参考: [runner-images/images/macos/xcode-27-Readme.md at main · actions/runner-images · GitHub](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-Readme.md))
 
-## Swift ビルド
+## Swift ビルド `{@cicd:s-swift-2}`
 
 基本ビルド:
 
@@ -350,7 +350,7 @@ CI では、少なくとも、デバッグ・ビルドを検証します。
 
 リリース・ビルドは、リリース・ワークフロー、または main CI で検証します。
 
-## Swift ユニットテスト
+## Swift ユニットテスト `{@cicd:s-swift-3}`
 
 ユニットテストは、PR CI で必須とします。状態機械は、外部 I/O なしでテスト可能でなければなりません。
 
@@ -365,7 +365,7 @@ CI では、少なくとも、デバッグ・ビルドを検証します。
 * 検証
 * 統計
 
-## SwiftUI テスト
+## SwiftUI テスト `{@cicd:s-swiftui}`
 
 UI テストは、下記を対象とします。UI テストは、PR CI とナイトリー/Main CI で、実行頻度を分けてもかまいません。
 
@@ -382,12 +382,12 @@ UI テストは、下記を対象とします。UI テストは、PR CI とナ�
 * ナビゲーション
 * 状態復元
 
-## 実機テストのマトリックス
+## 実機テストのマトリックス `{@cicd:s-h038}`
 
 対象デバイスは [`ui-viewport.md`](./ui-viewport.md) の基準端末を正本とします。
 本仕様は、「CI 上でシミュレーターの安定 OS を使い、実機固有の課題は、手動実機テストで確認する」ことのみを定めます。
 
-## プラットフォームの互換性
+## プラットフォームの互換性 `{@cicd:s-h039}`
 
 Kotlin Multiplatform (KMP) 共有ロジックは、プラットフォームごとに同じテスト・スイートを共有できる構造を目指します。
 
@@ -400,7 +400,7 @@ Android 対応後、下記を追加します。
 
 * Android
 
-## Android CI
+## Android CI `{@cicd:s-android-ci}`
 
 Android UI テストは、エミュレータを利用します。
 
@@ -412,7 +412,7 @@ Android 実装開始後は、下記を追加します。
 
 必要に応じて、`./gradlew connectedCheck` を使用します。
 
-## Kotlin Multiplatform (KMP) CI
+## Kotlin Multiplatform (KMP) CI `{@cicd:s-kotlin-multiplatform-kmp-ci}`
 
 KMP 共有ロジック導入後は、共有ロジックを独立してテスト可能とします。
 
@@ -421,7 +421,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 状態機械/ドメイン/ユースケースのテストは、可能な限り、共通テストに集約します。
 
-## ドキュメント CI
+## ドキュメント CI `{@cicd:s-ci-2}`
 
 ドキュメントも、CI の対象とします。既存の `docs-linter` の方針と整合させます。
 
@@ -440,7 +440,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 * 内部参照チェック
 * 必須見出しチェック
 
-## ドキュメント品質ゲート
+## ドキュメント品質ゲート `{@cicd:s-h043}`
 
 ドキュメント CI が失敗した場合、PR をマージ不可とします。
 
@@ -449,7 +449,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 * 外部リンク・タイムアウト
 * 一時 HTTP エラー
 
-## 静的解析
+## 静的解析 `{@cicd:s-h044}`
 
 静的解析を、CI に含めます。
 
@@ -468,7 +468,7 @@ Android:
 * [detekt](https://formulae.brew.sh/formula/detekt)
 * `Android Lint`
 
-## フォーマット
+## フォーマット `{@cicd:s-h045}`
 
 フォーマットは、CI で検証します。CI では、ソースを自動修正せず、差分を検出して、失敗とします。
 
@@ -476,7 +476,7 @@ Android:
 
 開発者は、ローカルでフォーマッターを実行して修正します。
 
-## 依存関係の監査
+## 依存関係の監査 `{@cicd:s-h046}`
 
 依存関係の脆弱性を、定期的に検査します。
 
@@ -493,14 +493,14 @@ GitHub Dependabot を利用可能とします。
 
 * 更新→ CI →テスト→マージ
 
-## Secret スキャン
+## Secret スキャン `{@cicd:s-secret-3}`
 
 GitHub Secret スキャン/プッシュ保護が利用可能な場合は、有効化します。
 
 対象の種類は [`security_spec.md`](./security_spec.md) を正本とします。
 本仕様は、「リポジトリにクレデンシャル (資格情報) がコミットされていないことを、継続的に検証する」ことのみを定めます。
 
-## セキュリティ・ワークフロー
+## セキュリティ・ワークフロー `{@cicd:s-h048}`
 
 セキュリティ・ワークフローは、通常の CI と独立して実行可能とします。
 
@@ -513,7 +513,7 @@ GitHub Secret スキャン/プッシュ保護が利用可能な場合は、有�
 
 セキュリティ失敗は、深刻度に応じて、マージゲートとします。
 
-## ビルド成果物
+## ビルド成果物 `{@cicd:s-h049}`
 
 CI で生成したビルド成果物は、必要に応じて、GitHub アクション成果物として保存します。
 
@@ -528,7 +528,7 @@ CI で生成したビルド成果物は、必要に応じて、GitHub アクシ�
 
 リリース成果物は、リリース・ワークフローで正式に管理します。
 
-## 成果物の命名規則
+## 成果物の命名規則 `{@cicd:s-h050}`
 
 成果物名は、下記の情報を識別可能にします。
 
@@ -538,7 +538,7 @@ CI で生成したビルド成果物は、必要に応じて、GitHub アクシ�
 
 `S2JPackageDashboard-iOS-Release-1.0.0-100`
 
-## テストの結果
+## テストの結果 `{@cicd:s-h051}`
 
 CI は、テストの結果を、GitHub アクション UI から確認可能にします。必要に応じて、JUnit/XCTest 結果を標準化します。
 
@@ -549,7 +549,7 @@ CI は、テストの結果を、GitHub アクション UI から確認可能に
 * 失敗ログ
 * コード・カバレッジ
 
-## コード・カバレッジ
+## コード・カバレッジ `{@cicd:s-h052}`
 
 コード・カバレッジは、品質指標として計測します。
 
@@ -559,7 +559,7 @@ CI は、テストの結果を、GitHub アクション UI から確認可能に
 
 十分なテスト・スイートが確立した段階で、カバレッジの最小閾値を設定します。
 
-## PR チェック
+## PR チェック `{@cicd:s-pr-4}`
 
 必須チェックは [PR 品質ゲート](#pr-品質ゲート) を正本とします。
 
@@ -569,7 +569,7 @@ Android 導入後は、下記を追加します。
 * Android / テスト
 * Android / ビルド
 
-## ブランチ保護
+## ブランチ保護 `{@cicd:s-h054}`
 
 `main` ブランチに、ブランチ保護を設定します。
 
@@ -586,7 +586,7 @@ Android 導入後は、下記を追加します。
 * CODEOWNERS レビュー
 * 署名付きコミット
 
-## CODEOWNERS
+## CODEOWNERS `{@cicd:s-codeowners}`
 
 重要な仕様/ワークフロー/セキュリティ・システム設定 (Configuration) について、CODEOWNERS を利用可能とします。変更時に、適切なレビューを要求します。
 
@@ -598,16 +598,16 @@ Android 導入後は、下記を追加します。
 * `project.yml`
 * `Package.swift`
 
-## CI でのリリース
+## CI でのリリース `{@cicd:s-ci-3}`
 
 リリース条件 (バージョン番号、品質ゲート、TestFlight/Play、ロールバック) の正本は [`release.md`](./release.md) とします。
 本仕様は、「CI 上でいつどのジョブが走り、成果物をどう扱うか」のみを定義します。
 
-### リリース・トリガー
+### リリース・トリガー `{@cicd:s-h057}`
 
 リリース・ワークフローは、Git タグ (例: `v1.0.0`) を基準とします。`main` へのプッシュだけで、本番リリースしません。
 
-### リリース・パイプライン
+### リリース・パイプライン `{@cicd:s-h058}`
 
 基本パイプラインは、下記とします。
 
@@ -615,7 +615,7 @@ Android 導入後は、下記を追加します。
 
 本番配布の可否、リリース候補 (RC)、ストア提出、ロールバックは [`release.md`](./release.md) に従います。
 
-### 署名 / 環境
+### 署名 / 環境 `{@cicd:s-h059}`
 
 署名クレデンシャル (資格情報) は、CI リポジトリに直接保存しません。本番署名および本番配布は、リリース環境に限定します。
 
@@ -628,7 +628,7 @@ environment:
 
 (参考: [Deployments and environments · github/docs · GitHub](https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/deployments-and-environments.md))
 
-### 成果物
+### 成果物 `{@cicd:s-h060}`
 
 リリース成果物は、作成後に変更しません。成果物には、バージョン/ビルド番号/Git コミット SHA を関連付けます。同じバージョンに対して、異なる成果物を無秩序に再生成しません。
 
@@ -642,7 +642,7 @@ GitHub アクションの `attestations` 権限は、成果物認証の生成に
 
 CI が自動ロールバックを実行することは、実用最小限の製品 (MVP) では要求しません。
 
-## スケジュール済み CI
+## スケジュール済み CI `{@cicd:s-ci-4}`
 
 定期的に、下記を実行可能とします。通常の PR CI と、ナイトリー CI の目的を分離します。
 
@@ -657,7 +657,7 @@ CI が自動ロールバックを実行することは、実用最小限の製�
 * UI テスト
 * ドキュメントのリンク・チェック
 
-## CI 最適化
+## CI 最適化 `{@cicd:s-ci-5}`
 
 CI 実行時間を短縮するため、必要に応じて、下記を利用します。ただし、キャッシュに、クレデンシャル (資格情報) や Secret を含めません。
 
@@ -668,13 +668,13 @@ CI 実行時間を短縮するため、必要に応じて、下記を利用し�
 * 条件付きジョブ
 * 成果物の再利用
 
-## ジョブの依存関係
+## ジョブの依存関係 `{@cicd:s-h063}`
 
 ジョブ間の依存関係を明示します。独立ジョブは、並列実行します。
 
 例: `lint`、`unit-test`、`security`、`docs` を並列の検証とし、その後 `build` → `integration` → `release` とする
 
-## 失敗処理
+## 失敗処理 `{@cicd:s-h064}`
 
 下記は、CI 失敗を分類したものです。ソースの失敗は、修正が必須です。基盤の失敗 / 外部サービスの失敗は、リトライを可能とします。
 
@@ -684,7 +684,7 @@ CI 実行時間を短縮するため、必要に応じて、下記を利用し�
 * 基盤の失敗
 * 外部サービスの失敗
 
-## リトライの方針
+## リトライの方針 `{@cicd:s-h065}`
 
 自動リトライは、冪等 (べきとう) な処理に限定します。
 
@@ -701,7 +701,7 @@ CI 実行時間を短縮するため、必要に応じて、下記を利用し�
 * コンパイル・エラー
 * セキュリティ失敗
 
-## ログ記録
+## ログ記録 `{@cicd:s-h066}`
 
 CI ログは、デバッグに必要な情報を含めます。
 
@@ -714,7 +714,7 @@ CI ログは、デバッグに必要な情報を含めます。
 * 証明書コンテンツ
 * 認可ヘッダー
 
-## サードパーティ製アクションのセキュリティ
+## サードパーティ製アクションのセキュリティ `{@cicd:s-h067}`
 
 サードパーティ GitHub アクションの利用を最小限にします。
 
@@ -731,7 +731,7 @@ GitHub もアクションのバージョン/SHA の明示を推奨していま�
 
 (参考: [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))
 
-## ワークフロー権限
+## ワークフロー権限 `{@cicd:s-h068}`
 
 デフォルト:
 
@@ -755,7 +755,7 @@ permissions:
 
 ただし、必要なジョブに限定します。
 
-## 環境変数
+## 環境変数 `{@cicd:s-h069}`
 
 非 secret なシステム設定 (Configuration) は、環境変数/リポジトリ変数を利用可能とします。Secret は、変数ではなく Secrets を使用します。
 
@@ -766,7 +766,7 @@ permissions:
 * `XCODE_VERSION`
 * `SWIFT_VERSION`
 
-## ローカル / CI の一貫性
+## ローカル / CI の一貫性 `{@cicd:s-ci-6}`
 
 CI で使用するビルド・コマンド/テスト・コマンドは、可能な限り、ローカル開発環境でも実行可能にします。CI ワークフローに、すべてのビルド・ロジックを直接記述しません。
 
@@ -776,7 +776,7 @@ CI で使用するビルド・コマンド/テスト・コマンドは、可能�
 * `./scripts/lint.sh`
 * `./scripts/build.sh`
 
-## スクリプト境界
+## スクリプト境界 `{@cicd:s-h071}`
 
 リポジトリ内のスクリプトを、CI とローカルで共有します。`scripts/` に推奨スクリプトを置きます。GitHub アクションは、これらのスクリプトを呼び出す、薄いオーケストレーション層とします。
 
@@ -789,7 +789,7 @@ CI で使用するビルド・コマンド/テスト・コマンドは、可能�
 * `docs-lint.sh`
 * `release.sh` を 
 
-## コードとしての CI システム設定 (Configuration)
+## コードとしての CI システム設定 (Configuration) `{@cicd:s-ci-configuration}`
 
 CI/CD システム設定は、Git 管理します。本番環境 Secret は、Git 管理しません。
 
@@ -800,7 +800,7 @@ CI/CD システム設定は、Git 管理します。本番環境 Secret は、Gi
 * `project.yml`
 * `Package.swift`
 
-## CI のドキュメント
+## CI のドキュメント `{@cicd:s-ci-7}`
 
 CI/CD の変更が、アプリケーション挙動、ビルド、配布またはリリース・プロセスに影響する場合、関連するドキュメントも更新します。
 
@@ -815,9 +815,9 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 * [`CHANGELOG.md`](../CHANGELOG.md)
 * [`README.md`](../README.md)
 
-## CI/CD 受け入れ条件
+## CI/CD 受け入れ条件 `{@cicd:s-ci-cd-3}`
 
-### PR
+### PR `{@cicd:s-pr-5}`
 
 * [ ] PR で CI が実行される
 * [ ] コンパイルが、成功する
@@ -826,13 +826,13 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 * [ ] ドキュメント Lint が、成功する
 * [ ] セキュリティ・チェックが、成功する
 
-### Main
+### Main `{@cicd:s-main-2}`
 
 * [ ] `main` が、ビルド可能である
 * [ ] テストが、成功する
 * [ ] リリース候補 (RC) を、生成可能である
 
-### リリース
+### リリース `{@cicd:s-h077}`
 
 * [ ] バージョンが、検証される
 * [ ] リリース・ビルドが、成功する
@@ -841,7 +841,7 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 * [ ] 本番環境が、分離されている
 * [ ] 配布が、明示的に実行される
 
-### セキュリティ
+### セキュリティ `{@cicd:s-h078}`
 
 * [ ] Secret が、ソースに存在しない
 * [ ] フォーク PR が、Secret を利用できない
@@ -849,14 +849,14 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 * [ ] サードパーティ製アクションのバージョンが、固定されている
 * [ ] リリース Secret が、PR CI に公開されない
 
-### 再現性
+### 再現性 `{@cicd:s-h079}`
 
 * [ ] 依存関係バージョンが、再現可能である
 * [ ] Xcode バージョンが、識別可能である
 * [ ] ビルド番号が、識別可能である
 * [ ] Git コミット SHA が、成果物と紐付く
 
-## 実用最小限の製品 (MVP) CI/CD
+## 実用最小限の製品 (MVP) CI/CD `{@cicd:s-mvp-ci-cd}`
 
 対象機能は [`use_cases.md`](./use_cases.md) の MVP ユースケースを正本とします。
 本節は、「初期版の必須ジョブ」だけを定めます。機能一覧は再掲しません。
@@ -867,7 +867,7 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 リリースのタグ / TestFlight / App Store は [`release.md`](./release.md) を正本とします。
 本仕様は、「Git タグからリリース・ビルドを起動する」ことのみを定めます。
 
-## 将来 CI/CD
+## 将来 CI/CD `{@cicd:s-ci-cd-4}`
 
 将来的に、下記を導入可能とします。
 
@@ -887,12 +887,12 @@ CI/CD に関する仕様は、`./docs/` 配下で管理します。
 * クラッシュレポート・アップロード / シンボル・アップロード
 * 自動ロールバック支援
 
-## CI/CD アーキテクチャー
+## CI/CD アーキテクチャー `{@cicd:s-ci-cd-5}`
 
 PR/マージの順序は [CI パイプライン](#ci-パイプライン)、リリースゲートは [`release.md`](./release.md) を正本とします。
 本仕様は、「`main` から、リリース候補 (RC) を切り、Git タグで iOS/Android のリリース・ワークフローを起動する」ことのみを定めます。
 
-## 最終原則
+## 最終原則 `{@cicd:s-h083}`
 
 S2J Package Dashboard の CI/CD は、下記を最終原則とします。
 

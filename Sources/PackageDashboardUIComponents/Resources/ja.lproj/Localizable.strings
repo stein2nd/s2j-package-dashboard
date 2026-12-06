@@ -1,0 +1,45 @@
+/* Japanese */
+
+"app.name" = "S2J Package Dashboard";
+
+"section.dashboard" = "ダッシュボード";
+"section.packages" = "パッケージ";
+"section.statistics" = "統計";
+"section.settings" = "設定";
+
+"dashboard.title" = "ダッシュボード";
+"dashboard.loading" = "読み込み中…";
+"dashboard.error.title" = "データを読み込めません";
+"dashboard.error.retry" = "再試行";
+"dashboard.offline" = "オフラインです。端末内のデータを表示しています。";
+"dashboard.welcome.title" = "ようこそ";
+"dashboard.welcome.message" = "管理対象のパッケージやお気に入りは、まだ登録されていません。Packagist 認証を設定すると、管理対象を取得できます。";
+"dashboard.myPackages.title" = "管理対象のパッケージ";
+"dashboard.myPackages.empty" = "管理対象のパッケージはありません";
+"dashboard.favorites.title" = "お気に入り";
+"dashboard.favorites.empty" = "お気に入りはありません";
+"dashboard.statistics.title" = "統計の概要";
+"dashboard.statistics.empty" = "統計データはまだありません";
+"dashboard.snapshot.title" = "スナップショット";
+"dashboard.snapshot.fresh" = "データは最新です";
+"dashboard.snapshot.stale" = "データは Stale です";
+"dashboard.snapshot.unknown" = "更新状態は不明です";
+"dashboard.snapshot.lastUpdated" = "最終更新: %@";
+"dashboard.failure.storageUnavailable" = "ローカルデータを読み込めませんでした。";
+
+"packages.title" = "パッケージ";
+"packages.placeholder" = "管理対象とお気に入りの一覧、検索、詳細は今後の実装で追加します。";
+
+"statistics.title" = "統計";
+"statistics.placeholder" = "ダウンロード統計や履歴の可視化は、Packagist / GitHub 連携実装後に表示します。";
+
+"settings.title" = "設定";
+"settings.packagist.title" = "Packagist 認証";
+"settings.packagist.footer" = "UC-16: 管理対象パッケージの取得に Packagist のクレデンシャル (資格情報) を使用します。";
+"settings.packagist.placeholder" = "Keychain への保存と Packagist API 連携は、次の実装ステップで追加します。";
+"settings.app.section" = "アプリケーション";
+"settings.about" = "About";
+"settings.version" = "バージョン";
+
+"about.primaryLinkTitle" = "GitHub リポジトリ";
+"about.markdown" = "**S2J Package Dashboard** は、Packagist 上のパッケージを探索・管理するための SwiftUI アプリです。";

@@ -1,6 +1,6 @@
 # S2J Package Dashboard - 状態機械の仕様
 
-## 概要
+## 概要 `{@state_machine:s-h001}`
 
 本ドキュメントは、S2J Package Dashboard の初期設計における、アプリケーション状態機械の形式、状態、イベント、遷移、エフェクトおよびレデューサーの責務を定義します。
 
@@ -9,14 +9,14 @@
 一方向データフローと、レデューサー/エフェクトの分離は [デザイン原則](#デザイン原則) を正本とします。
 本仕様は、「同一の遷移セマンティクスを、SwiftUI / Compose / Kotlin Multiplatform (KMP) 共有ロジックで共有できる」ことだけを再掲します。
 
-## 目的
+## 目的 `{@state_machine:s-h002}`
 
 本仕様は、アプリケーション状態機械の形式、状態、イベント、遷移、エフェクトおよびレデューサーの責務を定義します。目的は、状態の変更経路を明示的かつ予測可能にすることです。
 
 何を状態として保持・復元するかは [`application_state.md`](./application_state.md) を正本とします。
 本仕様は、どう遷移するかを正本とします。
 
-## 非目的
+## 非目的 `{@state_machine:s-h003}`
 
 本仕様では、下記を要求しません。
 
@@ -28,11 +28,11 @@
 * 非同期タスクの復元
 * プラットフォーム固有のナビゲーション API の共通化
 
-## 責務
+## 責務 `{@state_machine:s-h004}`
 
 状態/イベント/遷移/レデューサー/エフェクト、復元遷移、起動 および各部分の状態機械を定義します。
 
-## 非責務
+## 非責務 `{@state_machine:s-h005}`
 
 状態の詳細構造は [`application_state.md`](./application_state.md) を正本とします。
 派生/単発を保存しないことも、同仕様を正本とします。
@@ -40,22 +40,22 @@
 `ApplicationError` の型は [`models_spec.md`](./models_spec.md) を正本とします。
 ドメイン・モデル、リポジトリ/API 実装、SwiftUI/Compose、SwiftData/Room、Keychain/Keystore は各専門仕様を正本とします。
 
-## デザイン原則
+## デザイン原則 `{@state_machine:s-h006}`
 
 状態機械は、下記の原則に従います。
 
-### 単一方向
+### 単一方向 `{@state_machine:s-h007}`
 
 状態の変更方向は、一方向とします。ビューが直接、ドメイン・データやリポジトリを変更してはなりません。
 
 ユーザー/システム→イベント→レデューサー→状態→ビュー
 
-### 単一の、信頼できる情報源 (SoT)
+### 単一の、信頼できる情報源 (SoT) `{@state_machine:s-sot}`
 
 アプリケーション状態に含まれる値の重複禁止は [`application_state.md`](./application_state.md) を正本とします。
 本仕様は、「レデューサーが導出値を、Stored 状態として持たない」ことのみを定めます。
 
-### 純粋な状態遷移
+### 純粋な状態遷移 `{@state_machine:s-h009}`
 
 レデューサーは、状態とイベントから次の状態を決定します。同一の状態とイベントに対して、同一の NewState の生成を原則とします。
 
@@ -63,7 +63,7 @@
 
 レデューサーは、ネットワーク、ファイルシステム、データベース、クロック、乱数生成器 (RNG) 等の外部依存を、直接操作してはなりません。
 
-### 副作用の分離
+### 副作用の分離 `{@state_machine:s-h010}`
 
 ネットワーク・リクエストや永続化等の I/O は、エフェクト/コマンドとして、状態遷移から分離します。
 
@@ -71,7 +71,7 @@
 
 この構造により、非同期処理の結果も、通常のイベントとして状態機械に戻します。
 
-## 用語集
+## 用語集 `{@state_machine:s-h011}`
 
 | 用語 | 定義 |
 | --- | --- |
@@ -86,7 +86,7 @@
 | 不変 | 状態が常に満たすべき、条件 |
 | 復元 | 保存された状態から、アプリケーション状態を再構築する処理 |
 
-## 状態
+## 状態 `{@state_machine:s-h012}`
 
 アプリケーション状態の詳細な構造は、`application_state.md` で定義します。
 
@@ -96,7 +96,7 @@
 
 実装言語やフレームワークの都合により、内部的に可変なフィクスチャを利用してもよいが、外部から観測される状態遷移は、不変値の置換として扱います。
 
-## イベント
+## イベント `{@state_machine:s-h013}`
 
 イベントは、状態機械に入力される事象を表します。下記は、イベントをカテゴリーに分類したものです。
 
@@ -111,7 +111,7 @@
 
 下記は、各カテゴリーの例です。
 
-### ユーザー・イベント
+### ユーザー・イベント `{@state_machine:s-h014}`
 
 ユーザー操作によって、発生します。
 
@@ -128,7 +128,7 @@
 * `OpenSettings`
 * `OpenAbout`
 
-### ライフサイクル・イベント
+### ライフサイクル・イベント `{@state_machine:s-h015}`
 
 アプリケーション/Scene の状態変化を表します。
 
@@ -137,7 +137,7 @@
 * `AppInactive`
 * `AppBackground`
 
-### ナビゲーション・イベント
+### ナビゲーション・イベント `{@state_machine:s-h016}`
 
 ナビゲーションの変更を表します。
 
@@ -148,7 +148,7 @@
 * `Dismiss`
 * `OpenDeepLink(destination)`
 
-### データ・イベント
+### データ・イベント `{@state_machine:s-h017}`
 
 リポジトリ/API から返された結果を表します。
 
@@ -161,14 +161,14 @@
 * `StatisticsLoaded(statistics)`
 * `StatisticsLoadFailed(error)`
 
-### ネットワーク・イベント
+### ネットワーク・イベント `{@state_machine:s-h018}`
 
 ネットワークの状態の変化を表します。ネットワークの状態を、直接 UI 状態に書き込むのではなく、レデューサーを通して、必要なアプリケーション状態に、反映します。
 
 * `NetworkAvailable`
 * `NetworkUnavailable`
 
-### 認証イベント
+### 認証イベント `{@state_machine:s-h019}`
 
 認証状態の変化を表します。クレデンシャル (資格情報) Secret 自体を、イベント・ペイロードに含めません。
 
@@ -178,7 +178,7 @@
 * `AuthenticationExpired(provider)`
 * `AuthenticationRemoved(provider)`
 
-### 復元イベント
+### 復元イベント `{@state_machine:s-h020}`
 
 状態復元に関連するイベントです。
 
@@ -187,7 +187,7 @@
 * `RestoreFailed(error)`
 * `RestoreDiscarded(reason)`
 
-## イベントの命名
+## イベントの命名 `{@state_machine:s-h021}`
 
 イベントは、「発生した事象」を表す名前とします。イベントは、UI 実装ではなく、アプリケーション挙動を表現します。
 
@@ -204,7 +204,7 @@
 * `ChangeInternalFlag`
 * `UpdateBoolean`
 
-## イベント・ペイロード
+## イベント・ペイロード `{@state_machine:s-h022}`
 
 イベント・ペイロードは、状態遷移に必要な、最小限の情報のみを持ちます。パッケージ・オブジェクト全体を、イベント・ペイロードに含める必要がない場合、`PackageSelected( package: Package )` とはしません。原則として、識別子を優先します。
 
@@ -212,7 +212,7 @@
 
 `PackageSelected( packageID: PackageIdentifier )`
 
-## 遷移
+## 遷移 `{@state_machine:s-h023}`
 
 遷移は、`現在の状態 + イベント → 次の状態` として定義します。詳細は [遷移テーブル](#遷移テーブル) を正本とします。
 
@@ -221,7 +221,7 @@
 * 読込中 + DataLoaded → 読込完了
 * 読込中 + DataLoadFailed → エラー
 
-## 遷移テーブル
+## 遷移テーブル `{@state_machine:s-h024}`
 
 主要な状態遷移を、下記のように定義します。この表は、基本的な状態遷移を示すものであり、個々の機能の状態機械が、必要に応じて、詳細化します。
 
@@ -247,7 +247,7 @@
 | 認証済み | AuthenticationExpired | 有効期限切れ |
 | 有効期限切れ | AuthenticationRequested | 認証中 |
 
-## 状態機械のヒエラルキー
+## 状態機械のヒエラルキー `{@state_machine:s-h025}`
 
 アプリケーション全体を、単一の巨大な状態機械として、実装する必要はありません。
 
@@ -257,7 +257,7 @@
 
 各サブ状態機械は、アプリケーション状態の一部を担当します。ただし、サブ状態機械間で、同一の状態を二重管理してはなりません。
 
-## レデューサー
+## レデューサー `{@state_machine:s-h026}`
 
 レデューサーは、イベントを、状態遷移に変換します。
 
@@ -276,7 +276,7 @@
 * `state`: `.refreshing`
 * `effects`: `.refreshPackageData`
 
-## レデューサーの責務
+## レデューサーの責務 `{@state_machine:s-h027}`
 
 レデューサーは、下記を担当します。
 
@@ -297,7 +297,7 @@
 * ナビゲーション・コントローラの直接操作
 * アラートの直接表示
 
-## エフェクト
+## エフェクト `{@state_machine:s-h028}`
 
 エフェクトは、状態機械の外部で実行される処理を表します。
 
@@ -307,7 +307,7 @@
 
 エフェクト→外部システム→結果→イベント→レデューサー
 
-## エフェクトは、状態を直接変更してはならない
+## エフェクトは、状態を直接変更してはならない `{@state_machine:s-h029}`
 
 エフェクトは、アプリケーション状態を直接変更してはなりません。
 
@@ -316,7 +316,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 
 これにより、すべての状態変更を、イベントと遷移として追跡可能にします。
 
-## コマンド
+## コマンド `{@state_machine:s-h030}`
 
 エフェクトの実行内容を、宣言的に表現する場合、コマンドを使用します。
 
@@ -331,7 +331,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 
 プラットフォーム固有のエグゼキューターがコマンドを実行し、その結果をイベントに変換します。
 
-## 非同期処理
+## 非同期処理 `{@state_machine:s-h031}`
 
 非同期処理は、下記の形式を基本とします。
 
@@ -340,7 +340,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 詳細は [副作用の分離](#副作用の分離) を正本とします。
 非同期の処理中に、ビューが直接状態を変更してはなりません。
 
-## リクエスト・アイデンティティ
+## リクエスト・アイデンティティ `{@state_machine:s-h032}`
 
 同時に複数のリクエストが存在する可能性がある場合、リクエスト・アイデンティティを使用します。
 
@@ -356,7 +356,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 
 レデューサーは、現在の状態とリクエスト・アイデンティティを比較します。
 
-## Stale レスポンス保護
+## Stale レスポンス保護 `{@state_machine:s-stale}`
 
 古いリクエストのレスポンスによって、新しい状態が上書きされないようにします。
 
@@ -371,7 +371,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 * キャンセル
 * リクエスト結合
 
-## 並行処理のリフレッシュ
+## 並行処理のリフレッシュ `{@state_machine:s-h034}`
 
 同一対象へのリフレッシュが複数回要求された場合、重複リクエストを抑制します。
 
@@ -381,7 +381,7 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 
 基本的には、同一のパッケージ/同一の統計期間に対して、リクエストを一つにします。
 
-## キャンセル
+## キャンセル `{@state_machine:s-h035}`
 
 不要になった非同期処理は、キャンセルを許可します。
 
@@ -391,12 +391,12 @@ Good: エフェクトが `DataLoaded` イベントを出し、レデューサー
 
 Cancelled ≠ 失敗
 
-## エラー・イベント
+## エラー・イベント `{@state_machine:s-h036}`
 
 `ApplicationError` の型は [`models_spec.md`](./models_spec.md) を正本とします。
 本仕様は、「エラーを ApplicationError に正規化し、プロバイダ固有エラー を UI 層に、直接、伝播させない」ことのみを定めます。
 
-## エラー遷移
+## エラー遷移 `{@state_machine:s-h037}`
 
 下記は、代表的なエラー遷移です。
 
@@ -407,7 +407,7 @@ Cancelled ≠ 失敗
 詳細は [遷移テーブル](#遷移テーブル) を正本とします。
 既存データが存在する場合は、可能な限り、データを保持します。
 
-## エラー・リカバリー
+## エラー・リカバリー `{@state_machine:s-h038}`
 
 エラー・リカバリーは、イベントとして表現します。
 
@@ -417,53 +417,53 @@ Cancelled ≠ 失敗
 
 * Stale + RetryRequested → 更新中
 
-## ナビゲーション遷移
+## ナビゲーション遷移 `{@state_machine:s-h039}`
 
 ナビゲーションもイベントと状態の関係として扱います。行き先と戻り方は [`navigation_spec.md`](./navigation_spec.md)、経路は [`ux_flows_spec.md`](./ux_flows_spec.md) を正本とします。
 本仕様は、例として「`Dashboard` + `PackageSelected(id)` → `PackageDetail(id)`、`PackageDetail(id)` + `NavigateBack` → `PackageList` とする」ことのみを定めます。
 
 ナビゲーション UI の具体的な実装は、プラットフォーム層に委ねます。
 
-## ディープリンク遷移
+## ディープリンク遷移 `{@state_machine:s-h040}`
 
 ディープリンクは、イベントとして状態機械に入力します。経路は [`ux_flows_spec.md`](./ux_flows_spec.md)、URI は [`navigation_spec.md`](./navigation_spec.md) を正本とします。
 本仕様は、「`DeepLinkReceived(url)` →解析→ `OpenPackage(packageID)` →ナビゲーション状態、とする」ことのみを定めます。
 
 不正なディープリンクは、無視またはエラー・イベントに変換します。
 
-## 状態の不変
+## 状態の不変 `{@state_machine:s-h041}`
 
 状態機械は、下記の不変を維持します。
 
-### 選択の不変
+### 選択の不変 `{@state_machine:s-h042}`
 
 `selectedPackage != null` の場合、パッケージの識別子は、正規化済みでなければなりません。
 
-### ロードの不変
+### ロードの不変 `{@state_machine:s-h043}`
 
 `loadState == 読込中` の場合、初期ロード・リクエストが存在します。
 
 ただし、リクエスト・オブジェクト自体を永続化の状態に保存してはなりません。
 
-### リフレッシュの不変
+### リフレッシュの不変 `{@state_machine:s-h044}`
 
 `refreshState == 更新中` の場合、対象となるリフレッシュ操作が存在します。
 
-### クレデンシャル (資格情報) の不変
+### クレデンシャル (資格情報) の不変 `{@state_machine:s-h045}`
 
 クレデンシャル Secret を状態に入れないことは [`application_state.md`](./application_state.md) / [`security_spec.md`](./security_spec.md) を正本とします。
 本仕様は、「遷移後に、その不変条件を `assertValidState` できる」ことのみを定めます。
 
-### ナビゲーションの不変
+### ナビゲーションの不変 `{@state_machine:s-h046}`
 
 ナビゲーション・パスに存在する遷移先は、現在のアプリケーション・バージョンで解釈可能でなければなりません。
 
-## 派生の状態
+## 派生の状態 `{@state_machine:s-h047}`
 
 導出して保存しないことは [`application_state.md`](./application_state.md) を正本とします。
 本仕様は、「レデューサーが `isLoading` / `isRefreshing` / `hasError` 等を Stored 状態として持たない」ことのみを定めます。
 
-## イベントの順序付け
+## イベントの順序付け `{@state_machine:s-h048}`
 
 イベントは、ストアによって順序付けられます。
 
@@ -471,7 +471,7 @@ Cancelled ≠ 失敗
 
 イベント A →レデューサー→状態 A →イベント B →レデューサー→状態 B
 
-## スレッド・セーフティ
+## スレッド・セーフティ `{@state_machine:s-h049}`
 
 状態変更は、単一の直列化コンテキストで実行します。
 
@@ -480,7 +480,7 @@ Cancelled ≠ 失敗
 * iOS: 主アクター/アクターの分離等
 * Android: コルーチン/StateFlow 等
 
-## ストア
+## ストア `{@state_machine:s-h050}`
 
 ストアは、アプリケーション状態機械の実行主体です。
 
@@ -488,7 +488,7 @@ Cancelled ≠ 失敗
 
 処理順序: `dispatch(Event)` →レデューサー→新しい状態→状態のパブリッシュ→エフェクトの実行→エフェクトの結果→ `dispatch(Event)`
 
-## ストアの責務
+## ストアの責務 `{@state_machine:s-h051}`
 
 ストアは、下記を担当します。
 
@@ -508,19 +508,19 @@ Cancelled ≠ 失敗
 * クレデンシャル (資格情報) の直接管理
 * プラットフォーム固有のナビゲーション UI
 
-## 状態の観測
+## 状態の観測 `{@state_machine:s-h052}`
 
 UI は状態を観測します。ビューは、必要な状態のみを購読してかまいません。たとえば「パッケージ詳細」スクリーン は、`PackageDetailState` だけを購読してかまいません。
 
 * ストア→状態→セレクタ→ビュー
 
-## セレクタ
+## セレクタ `{@state_machine:s-h053}`
 
 セレクタは、アプリケーション状態から、プレゼンテーションに必要な値を導出します。セレクタは、純粋関数とします。また、セレクタは、状態を変更してはなりません。
 
 例: ApplicationState →セレクタ→ PackageDetailViewState
 
-## プレゼンテーション状態
+## プレゼンテーション状態 `{@state_machine:s-h054}`
 
 アプリケーション状態とビューの状態は、区別します。
 
@@ -540,22 +540,22 @@ View State:
     showEmptyState = false
 ```
 
-## プラットフォーム境界
+## プラットフォーム境界 `{@state_machine:s-h055}`
 
 共有対象は [`architecture.md`](./architecture.md)、Kotlin Multiplatform (KMP) の HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本仕様は、「状態/イベント/レデューサー/遷移/エフェクト定義をコアに置き、SwiftUI/Compose/SceneStorage/SavedStateHandle/エフェクト・エグゼキューターをプラットフォームに置く」ことのみを定めます。
 
-## Kotlin Multiplatform (KMP) の互換性
+## Kotlin Multiplatform (KMP) の互換性 `{@state_machine:s-kotlin-multiplatform-kmp}`
 
 HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 本仕様は、「状態機械コアが SwiftUI/Compose API に依存しない」ことのみを定めます。
 
-## 直列化
+## 直列化 `{@state_machine:s-h057}`
 
 復元対象は [`application_state.md`](./application_state.md) を正本とします。
 本仕様は、「復元可能な状態の直列化モデルと Runtime の状態を分離し、Runtime の状態を永続化フォーマットとして固定しない」ことのみを定めます。
 
-## 状態復元の遷移
+## 状態復元の遷移 `{@state_machine:s-h058}`
 
 復元対象と復元順位は [`application_state.md`](./application_state.md) を正本とします。
 本節は、「復元の遷移」のみを定義します。
@@ -565,7 +565,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 * restoration.idle + RestoreRequested → restoration.loading
 * 読込中 から RestoreSucceeded →復元済み、RestoreDiscarded → discarded、RestoreFailed →失敗
 
-## アプリケーション起動
+## アプリケーション起動 `{@state_machine:s-h059}`
 
 起動の経路は [`ux_flows_spec.md`](./ux_flows_spec.md)、ルートは [`navigation_spec.md`](./navigation_spec.md)、復元対象は [`application_state.md`](./application_state.md) を正本とします。
 本仕様は、「Launching から RestoreRequested / LoadLocalData / CheckAuthentication が並行し得る」ことのみを定めます。
@@ -576,7 +576,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 ただし、ナビゲーション状態の復元など、依存関係がある処理は、順序を明示します。
 
-## パッケージ・ロードの状態機械
+## パッケージ・ロードの状態機械 `{@state_machine:s-h060}`
 
 パッケージ・データは、下記の状態機械を基本とします。
 
@@ -586,7 +586,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 * idle + LocalDataAvailable → 読込完了 / Stale。Stale + RefreshRequested → 更新中。更新中 + 成功 → 読込完了、失敗 → Stale。
 
-## 統計の状態機械
+## 統計の状態機械 `{@state_machine:s-h061}`
 
 統計は、パッケージ・データとは独立した、状態機械とします。
 
@@ -600,25 +600,25 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 * PeriodChanged →ローカル・スナップショット→ 読込完了 / Stale → リモート・リフレッシュ
 
-## お気に入りの状態機械
+## お気に入りの状態機械 `{@state_machine:s-h062}`
 
 お気に入りの追加・削除は、冪等 (べきとう) とします。
 
 同じイベントが複数回発生しても、最終状態が無効にならないこと。
 
-### 追加
+### 追加 `{@state_machine:s-h063}`
 
 * `notFavorite` + `AddFavorite` → `favorite`
 
 すでにお気に入りでも、`AddFavorite` は `favorite` のままとします。
 
-### 削除
+### 削除 `{@state_machine:s-h064}`
 
 * `favorite` + `RemoveFavorite` → `notFavorite`
 
 すでに notFavorite でも `RemoveFavorite` は、`notFavorite` のままとします。
 
-## 認証の状態機械
+## 認証の状態機械 `{@state_machine:s-h065}`
 
 認証状態は、下記を基本とします。
 
@@ -629,7 +629,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 クレデンシャル Secret をイベント・ペイロードに含めないことは [`application_state.md`](./application_state.md) / [`security_spec.md`](./security_spec.md) を正本とします。
 
-## 無効イベント
+## 無効イベント `{@state_machine:s-h066}`
 
 現在の状態では意味を持たないイベントを受信した場合の、処理を定義します。
 
@@ -639,7 +639,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 ただし、ユーザー操作のフィードバックが必要な場合は、状態を変えずに、エラー・エフェクトを出してかまいません。
 
-## イベントの冪等 (べきとう) 性
+## イベントの冪等 (べきとう) 性 `{@state_machine:s-h067}`
 
 下記のイベントは、可能な限り、冪等 (べきとう) にします。同じイベントを複数回処理しても、状態が不正な状態に進まないこと。
 
@@ -650,7 +650,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 * 認証の削除
 * 状態復元の破棄
 
-## 遷移のログ記録
+## 遷移のログ記録 `{@state_machine:s-h068}`
 
 デバッグ・ビルドでは、状態遷移を追跡可能にしてかまいません。ただし、Secret をログに出力してはなりません。禁止対象は [`security_spec.md`](./security_spec.md) を正本とします。
 
@@ -664,28 +664,28 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 エフェクト: FetchPackage
 ```
 
-## テスト
+## テスト `{@state_machine:s-h069}`
 
 検証項目は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「状態機械が外部 I/O なしで、Given 状態 / When イベント / Then 状態の形式で検証できる」ことのみを定めます。
 
-## レデューサー・テスト
+## レデューサー・テスト `{@state_machine:s-h070}`
 
 遷移表は [遷移テーブル](#遷移テーブル) を正本とします。
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「レデューサー、をテーブル駆動に検証できる、純関数として設計する」ことのみを定めます。
 
-## 不変性テスト
+## 不変性テスト `{@state_machine:s-h071}`
 
 ドメイン不変条件は [`domain_rules.md`](./domain_rules.md)、クレデンシャル (資格情報) を状態に入れないことは [`application_state.md`](./application_state.md) / [`security_spec.md`](./security_spec.md) を正本とします。
 本仕様は、「各遷移後に `assertValidState` できる」ことのみを定めます。
 
-## エフェクト・テスト
+## エフェクト・テスト `{@state_machine:s-h072}`
 
 検証項目は [`testing_spec.md`](./testing_spec.md) を正本とします。
 本仕様は、「エフェクトをレデューサーから分離し、結果をイベントで戻す」ことのみを定めます。
 
-## プロパティ・ベースのテスト/不変のテスト
+## プロパティ・ベースのテスト/不変のテスト `{@state_machine:s-h073}`
 
 可能な範囲で、状態機械のプロパティ・テストを導入します。
 
@@ -695,7 +695,7 @@ HOW は [`kmp_spec.md`](./kmp_spec.md) を正本とします。
 
 また、`RemoveFavorite(RemoveFavorite(state))` を何回実行しても、`isFavorite == false` であること。
 
-## 受け入れ条件
+## 受け入れ条件 `{@state_machine:s-h074}`
 
 検証の種類は [`testing_spec.md`](./testing_spec.md) を正本とします。
 状態の分類・復元は [`application_state.md`](./application_state.md) を正本とします。
